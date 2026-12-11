@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comptagnon</title>
+<meta name="claude:search" content="Application personnelle d'analyse de budget qui lit des relevés bancaires PDF. Onglets pour le bilan d'épargne mensuel, la répartition par catégories en graphiques en anneau, les habitudes de dépense par lieu et heure, une comparaison avec les moyennes belges, des budgets et objectifs d'épargne, et une analyse rédigée par Claude. Ressemble à une application de gestion de finances personnelles ou à un tableau de bord de budget.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fd267a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff6036%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22e%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fd267a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff6036%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22116%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20transform%3D%22rotate%28-6%20256%20256%29%22%20opacity%3D%22.42%22%3E%3Crect%20x%3D%22104%22%20y%3D%22150%22%20width%3D%22304%22%20height%3D%22176%22%20rx%3D%2230%22%20fill%3D%22%23fff%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28-16%20256%20268%29%22%3E%3Crect%20x%3D%2292%22%20y%3D%22178%22%20width%3D%22328%22%20height%3D%22184%22%20rx%3D%2232%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%22114%22%20y%3D%22200%22%20width%3D%22284%22%20height%3D%22140%22%20rx%3D%2220%22%20fill%3D%22none%22%20stroke%3D%22url%28%23e%29%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%227%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22270%22%20r%3D%2213%22%20fill%3D%22url%28%23e%29%22%20opacity%3D%22.3%22/%3E%3Ccircle%20cx%3D%22362%22%20cy%3D%22270%22%20r%3D%2213%22%20fill%3D%22url%28%23e%29%22%20opacity%3D%22.3%22/%3E%3Cpath%20d%3D%22M300%20226%20A50%2050%200%201%200%20300%20314%22%20fill%3D%22none%22%20stroke%3D%22url%28%23e%29%22%20stroke-width%3D%2220%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M206%20256%20H272%20M206%20286%20H266%22%20fill%3D%22none%22%20stroke%3D%22url%28%23e%29%22%20stroke-width%3D%2216%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="theme-color" content="#fd3c6e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a dating app for your money: warm, quick, a little playful, numbers stay exact.
+   IDEA: every expense is a profile card you swipe; the rest of the app is the match list.
+   PICTURE: swipe cards on a pink-to-orange gradient, round action buttons, soft rounded cards.
+   COLOUR and TYPE: white, charcoal ink, brand gradient #fd267a→#ff6036, green for good, deep red for bad; Montserrat headings, Inter text.
+   LAYOUT: gradient wordmark and pill tabs on top, finding as title, cards with 16px radius below. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--ink:light-dark(#21262e,#f1f3f6);--mut:light-dark(#656e7b,#9ba3af);--line:light-dark(#e8eaee,#272c34);--soft:light-dark(#f5f6f8,#181c22);--pr:light-dark(#fe3c72,#ff5f8d);--pr2:light-dark(#ffb39b,#9a4f3f);--cr:light-dark(#b4232f,#ff6b6b);--ok:light-dark(#0ca678,#3ddc97);--grad:linear-gradient(135deg,#fd267a,#ff6036);--sh:0 6px 24px light-dark(rgba(33,38,46,.08),rgba(0,0,0,.4))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.kpi b,.big,.amt,.nm{font-family:Montserrat,Inter,sans-serif}
+h1,h2,h3{font-weight:800;letter-spacing:-.01em;line-height:1.08;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(22px,2.6vw,30px);margin-top:1.4em}h3{font-size:18px}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.mut{color:var(--mut)}.sm{font-size:13.5px}.lead{max-width:70ch;color:var(--mut)}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.bad{color:var(--cr)}.good{color:var(--ok)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}button{min-height:44px;padding:0 18px;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;cursor:pointer;font-weight:600}button:hover{border-color:var(--pr);color:var(--pr)}button.pri{background:var(--grad);border:0;color:#fff;box-shadow:0 6px 18px rgba(253,38,122,.28)}button.pri:hover{color:#fff;filter:brightness(1.05)}button:disabled{opacity:.5;cursor:default}
+input,select{min-height:44px;padding:6px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}:focus-visible{outline:3px solid var(--pr);outline-offset:2px}
+table{width:100%;border-collapse:collapse}th{font-weight:600;text-align:left;font-size:13.5px;color:var(--mut);border-bottom:1.5px solid var(--line);padding:6px 8px}td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:middle}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--mut)}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,40vw),1fr));gap:10px;margin:18px 0}.kpi{padding:16px;border-radius:16px;background:var(--soft)}.kpi b{display:block;font-size:clamp(22px,2.8vw,30px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.kpi span{font-size:13.5px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar1{display:flex;align-items:center;gap:10px;padding:10px max(5vw,16px) 4px;max-width:calc(1240px + 10vw);margin:0 auto}.bar1 b{flex:1;white-space:nowrap;font:800 clamp(19px,5.4vw,23px)/1 Montserrat,sans-serif;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px max(5vw,16px) 10px;max-width:calc(1240px + 10vw);margin:0 auto;scrollbar-width:none}
+.tabs a{flex:none;scroll-snap-align:start;padding:9px 15px;color:var(--mut);text-decoration:none;border-radius:999px;white-space:nowrap;font-weight:600;font-size:15px;background:var(--soft)}.tabs a[aria-current=page]{color:#fff;background:var(--grad);box-shadow:0 4px 14px rgba(253,38,122,.25)}
+.icon{min-width:44px;padding:0 14px;display:inline-flex;align-items:center;gap:7px}.icon svg{width:19px;height:19px;flex:none}.bar1 .logo{width:34px;height:34px;flex:none;border-radius:9px}
+@media(max-width:600px){.icon span{display:none}.icon{padding:0;width:44px;justify-content:center}}
+.banner{background:var(--grad);color:#fff;padding:12px max(5vw,16px)}.banner .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.banner button{border-color:#fff;background:transparent;color:#fff}
+@media(max-width:900px){header.top{position:static}}
+</style>
+<header class="top">
+  <div class="bar1"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fd267a"/><stop offset="1" stop-color="#ff6036"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fd267a"/><stop offset="1" stop-color="#ff6036"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#lg1)"/><g transform="rotate(-6 256 256)" opacity=".42"><rect x="104" y="150" width="304" height="176" rx="30" fill="#fff"/></g><g transform="rotate(-16 256 268)"><rect x="92" y="178" width="328" height="184" rx="32" fill="#fff"/><rect x="114" y="200" width="284" height="140" rx="20" fill="none" stroke="url(#lg2)" stroke-opacity=".28" stroke-width="7"/><circle cx="150" cy="270" r="13" fill="url(#lg2)" opacity=".3"/><circle cx="362" cy="270" r="13" fill="url(#lg2)" opacity=".3"/><path d="M300 226 A50 50 0 1 0 300 314" fill="none" stroke="url(#lg2)" stroke-width="20" stroke-linecap="round"/><path d="M206 256 H272 M206 286 H266" fill="none" stroke="url(#lg2)" stroke-width="16" stroke-linecap="round"/></g></svg><b>Comptagnon</b><button id="impBtn" class="icon" aria-label="Importer des relevés"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Importer</span></button><button id="setBtn" class="icon" aria-label="Paramètres" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Paramètres</span></button></div>
+  <nav class="tabs" aria-label="Onglets"><a href="#vue">Vue d'ensemble</a><a href="#epargne">Épargne</a><a href="#categories">Catégories</a><a href="#habitudes">Habitudes</a><a href="#personnes">Personnes</a><a href="#monde">Le monde</a><a href="#objectifs">Budgets & objectifs</a><a href="#transactions">Transactions</a><a href="#analyse">Analyse personnelle</a></nav>
+</header>
+<div class="banner" id="missing" hidden><div class="wrap"><span id="missingTxt"></span><button id="missingBtn">Importer le relevé</button></div></div>
+<section class="band" id="empty" hidden><div class="wrap" style="max-width:760px">
+  <h1>Importe tes relevés pour commencer</h1>
+  <p class="lead">Exporte tes extraits de compte en PDF depuis l'app ou le site Belfius, pour tes comptes courants et tes comptes épargne, puis dépose-les ici, tous en même temps si tu veux. L'appli reconnaît chaque compte, remet les relevés dans l'ordre, vérifie qu'il n'en manque aucun et ignore les doublons. Tout est lu et gardé dans ce navigateur : rien n'est envoyé nulle part.</p>
+  <div class="drop" id="drop0" role="button" tabindex="0"><b>Déposer ou choisir des relevés PDF Belfius</b><br><span class="sm mut impMsg">Plusieurs fichiers à la fois, dans n'importe quel ordre.</span></div>
+  <div class="sm impReport" style="margin-top:10px"></div>
+  <p class="sm mut" style="margin-top:18px">Après l'import, un court exercice te fait trier tes principales dépenses ; ensuite tu accèdes à l'analyse. Tu as une sauvegarde ? <button id="emptyRestore" style="min-height:36px">Restaurer une sauvegarde</button></p>
+</div></section>
+<input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+
+<style>
+.panel{position:fixed;inset:0 0 0 auto;width:min(440px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:10;overflow-y:auto;padding:20px;box-shadow:-20px 0 40px rgba(0,0,0,.15)}
+.field{display:grid;gap:4px;margin-bottom:14px}.field label{font-size:13.5px;color:var(--mut)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;height:22px;min-height:0;flex:none}
+textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--bg);color:var(--ink)}
+.grp{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:6px 10px;align-items:center;font-size:14.5px}.grp select{min-height:38px;font-size:14px}
+</style>
+<aside class="panel" id="settings" hidden aria-label="Paramètres">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Paramètres</h2><button id="setClose">Fermer</button></div>
+  <div class="field" style="margin-top:16px"><label for="inc">Revenu net mensuel (€)</label><input id="inc" type="number" step="10" inputmode="decimal"></div>
+  <div class="field"><label for="rate">Taux d'épargne visé (% du revenu)</label><input id="rate" type="number" step="1" min="0" max="90"></div>
+  <label class="chk"><input type="checkbox" id="incX"> Inclure les dépenses ponctuelles dans l'onglet Catégories</label>
+  <h3 style="margin-top:18px">Besoins ou envies ?</h3>
+  <p class="sm mut">Sert aux propositions de répartition (50/30/20…).</p>
+  <div class="grp" id="grpMap"></div>
+  <h3 style="margin-top:18px">Mes comptes</h3>
+  <p class="sm mut">Les comptes sont reconnus à l'import des relevés. Les virements entre tes comptes ne comptent ni comme dépenses ni comme revenus ; ceux vers un compte épargne alimentent l'onglet Épargne.</p>
+  <div id="accts"></div>
+  <form id="accNew" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px"><input id="accNum" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="4 derniers chiffres" aria-label="4 derniers chiffres de l'IBAN" required><select id="accType" aria-label="Type de compte"><option value="epargne">Compte épargne</option><option value="courant">Compte courant</option></select><input id="accName" placeholder="Nom (facultatif)" aria-label="Nom du compte" style="grid-column:1/-1"><button style="grid-column:1/-1">Déclarer ce compte</button></form>
+  <h3 style="margin-top:18px">Tri des dépenses</h3>
+  <p><button id="swRedo">Refaire l'exercice de tri</button></p>
+  <h3 style="margin-top:18px">Règles de catégorie</h3>
+  <div id="rules" class="sm"></div>
+  <h3 style="margin-top:18px">Sauvegarde</h3>
+  <p class="sm mut">Tes réglages et imports sont gardés dans ce navigateur. Copie ce texte pour les garder ailleurs, ou colle une sauvegarde puis Restaurer.</p>
+  <textarea id="bk" spellcheck="false" aria-label="Sauvegarde"></textarea>
+  <p style="display:flex;gap:8px;flex-wrap:wrap"><button id="bkCopy">Copier</button><button id="bkLoad">Restaurer</button><button id="reset">Tout réinitialiser</button></p>
+  <p class="sm mut" id="bkMsg" aria-live="polite"></p>
+</aside>
+
+<style>
+.sw{position:fixed;inset:0;z-index:20;background:var(--soft);display:flex;flex-direction:column;padding:12px max(4vw,14px) 16px;overflow:hidden}
+.swTop{display:flex;align-items:center;gap:12px;max-width:560px;width:100%;margin:0 auto}.swTop b{flex:1;font:800 19px/1.2 Montserrat,sans-serif}
+.swBar{height:6px;background:var(--line);border-radius:3px;max-width:560px;width:100%;margin:10px auto 6px}.swBar i{display:block;height:100%;background:var(--grad);border-radius:3px;transition:width .3s}
+.swHelp{max-width:560px;width:100%;margin:0 auto 8px;font-size:14.5px;color:var(--mut);min-height:2.6em}
+.stage{flex:1;display:flex;justify-content:center;align-items:center;min-height:0;width:100%}.lab{display:none}
+.card{width:min(440px,100%);height:min(100%,500px);min-height:300px;background:var(--bg);border-radius:22px;box-shadow:0 18px 50px rgba(33,38,46,.22);display:flex;flex-direction:column;touch-action:none;user-select:none;cursor:grab;transition:transform .25s ease,opacity .25s;position:relative;overflow:hidden}
+.card .hero{background:var(--grad);color:#fff;padding:22px 22px 20px;display:flex;flex-direction:column;gap:6px;flex:1;justify-content:flex-end;position:relative}
+.card .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0%,rgba(255,255,255,.22),transparent 60%);pointer-events:none}
+.card .nm{font-size:clamp(24px,6vw,32px);font-weight:800;line-height:1.05;overflow-wrap:anywhere}
+.card .amt{font-size:clamp(38px,10vw,54px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.card .hmeta{font-size:14.5px;opacity:.92}
+.card .body{padding:16px 20px 18px;display:flex;flex-direction:column;gap:10px}
+.card .meta{font-size:14.5px;color:var(--mut)}.card select{min-height:40px;font-size:15px;align-self:flex-start;max-width:100%}
+.card .stamp{position:absolute;top:16px;left:18px;font-size:13px;font-weight:600;background:rgba(255,255,255,.22);border-radius:999px;padding:3px 11px;color:#fff;z-index:1}
+.card .q{font:800 17px/1.25 Montserrat,sans-serif}
+.likes{position:absolute;z-index:3;font:800 28px/1.1 Montserrat,sans-serif;border:4px solid;border-radius:12px;padding:4px 12px;opacity:0;pointer-events:none;background:rgba(255,255,255,.9);max-width:70%;text-align:center}
+.likes.r{top:28px;left:20px;transform:rotate(-14deg)}.likes.l{top:28px;right:20px;transform:rotate(14deg)}.likes.u{bottom:28px;left:50%;transform:translateX(-50%) rotate(-4deg)}.likes.d{top:60px;left:50%;transform:translateX(-50%) rotate(4deg)}
+.swBtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:500px;width:100%;margin:14px auto 0}
+.swBtns button{border:0;background:none;min-height:auto;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink);box-shadow:none}
+.swBtns button i{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--bg);border:2px solid;font-style:normal;font-size:24px;font-weight:800;box-shadow:0 8px 20px rgba(33,38,46,.14);transition:transform .15s}
+.swBtns button:hover i{transform:scale(1.08)}.swBtns button:hover{color:var(--ink)}
+.swBtns button span{line-height:1.2;text-align:center}
+.swEnd{max-width:620px;width:100%;margin:0 auto;overflow-y:auto;flex:1}
+@media(max-width:600px){.swBtns button i{width:54px;height:54px;font-size:21px}.card .hero{padding:18px}}
+</style>
+<div class="sw" id="sw" hidden role="dialog" aria-modal="true" aria-labelledby="swT">
+  <div class="swTop"><b id="swT">Avant d'entrer : trie tes dépenses</b><span class="sm mut num" id="swProg"></span><button id="swUndo">Annuler</button></div>
+  <div class="swBar"><i id="swBarI"></i></div>
+  <p class="swHelp" id="swHelp"></p>
+  <div class="stage" id="stage"><span class="lab lu" id="lu"></span><span class="lab lr" id="lr"></span><span class="lab ld" id="ld"></span><span class="lab ll" id="ll"></span><div class="card" id="card" tabindex="0" aria-live="polite"></div></div>
+  <div class="swBtns" id="swBtns"><button data-d="l"></button><button data-d="u"></button><button data-d="d"></button><button data-d="r"></button></div>
+  <div class="swEnd" id="swEnd" hidden></div>
+</div>
+<main>
+<style>
+.insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 32px;margin-top:8px}.insights p{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.lex{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px 18px;margin:8px 0 0;max-width:900px}.lex dt{font-weight:600}.lex dd{margin:0;color:var(--mut)}@media(max-width:600px){.lex{grid-template-columns:minmax(0,1fr)}.lex dd{margin-bottom:6px}}
+.stacc{margin:14px 0 4px;font:700 16px Montserrat,sans-serif}.strow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}.strow button{min-height:34px;padding:0 12px;font-size:13px}
+.gap{background:color-mix(in srgb,var(--cr) 9%,var(--bg));color:var(--cr);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:14px}
+.okc{color:var(--ok);font-weight:600}.koc{color:var(--cr);font-weight:600}
+body.dragging::after{content:"Dépose tes relevés PDF ici";position:fixed;inset:12px;z-index:30;border:3px dashed #fd267a;border-radius:24px;background:color-mix(in srgb,#fd267a 8%,transparent);display:grid;place-items:center;font:800 24px Montserrat,sans-serif;color:#fd267a;pointer-events:none}
+.drop{display:block;border:2px dashed var(--pr);border-radius:18px;background:color-mix(in srgb,var(--pr) 5%,var(--bg));padding:22px;text-align:center;cursor:pointer;margin-top:20px}
+</style>
+<section class="band" data-tab="vue"><div class="wrap">
+  <p class="mut sm" id="period" style="margin:0 0 6px"></p>
+  <h1 id="finding">Analyse de tes relevés</h1>
+  <p class="lead" id="sub"></p>
+  <div class="kpis" id="kpis"></div>
+  <div class="legend"><span><i style="background:var(--pr)"></i>Fixes</span><span><i style="background:var(--pr2)"></i>Courantes</span><span><i style="background:var(--cr)"></i>Ponctuelles et annuelles</span><span><i style="background:none;border-top:2px dashed var(--ok);height:0;border-radius:0"></i>Revenu mensuel</span></div>
+  <div class="fig"><svg id="chMonths" role="img" aria-label="Dépenses par mois"></svg></div>
+  <p class="mut sm">Mois calculés sur la date valeur. « Partiel » : mois couvert en partie seulement. Les mouvements avec ton compte épargne ne sont pas des dépenses.</p>
+  <div class="insights" id="insights"></div>
+  <details style="margin-top:22px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600">Petit lexique de l'argent</summary>
+    <dl class="lex">
+      <dt>Budget</dt><dd>Le montant que tu t'autorises à dépenser par mois dans une catégorie. C'est une limite que tu choisis, pas une moyenne.</dd>
+      <dt>Dépense courante</dt><dd>Ce qui revient chaque mois ou presque : courses, transport, abonnement.</dd>
+      <dt>Dépense exceptionnelle</dt><dd>Une dépense rare : un vélo, des impôts, une réparation. Elle ne revient pas chaque mois, mais il y en a toujours une.</dd>
+      <dt>Dépense annuelle</dt><dd>Payée une fois par an (assurance, abonnement annuel). L'appli la compte pour 1/12 chaque mois.</dd>
+      <dt>Réserve pour les exceptionnelles</dt><dd>Un petit montant mis de côté chaque mois pour payer ces dépenses rares sans toucher à ton épargne.</dd>
+      <dt>Épargne</dt><dd>L'argent que tu ne dépenses pas et que tu ranges sur un compte à part.</dd>
+      <dt>Taux d'épargne</dt><dd>La part de ce qui rentre que tu épargnes. 200 € épargnés sur 1 000 € qui rentrent, c'est 20 %.</dd>
+      <dt>Épargne théorique ou réelle</dt><dd>La théorique, c'est ce qu'il devrait te rester. La réelle, c'est ce qui est vraiment arrivé sur ton compte épargne, moins ce que tu en as repris.</dd>
+      <dt>Coussin de sécurité</dt><dd>De l'épargne réservée aux coups durs (perte de job, panne, frais médicaux). On vise d'abord 1 mois de dépenses, puis 3.</dd>
+      <dt>Besoin ou envie</dt><dd>Un besoin, tu ne peux pas t'en passer (logement, nourriture, transport pour les cours). Une envie, c'est un plaisir : on la garde, mais on la choisit.</dd>
+      <dt>Règle 50 / 30 / 20</dt><dd>Partager ce qui rentre : 50 % pour les besoins, 30 % pour les envies, 20 % pour l'épargne.</dd>
+    </dl>
+  </details>
+  <div class="drop" id="drop" role="button" tabindex="0"><b>Déposer ou choisir des relevés PDF Belfius</b><br><span class="sm mut impMsg" id="impMsg">Lus dans ton navigateur ; les opérations déjà présentes sont ignorées. Tu peux aussi déposer tes fichiers n'importe où sur la page.</span></div>
+  <div class="sm impReport" style="margin-top:10px"></div>
+  <h2>Relevés importés</h2>
+  <p class="lead">Chaque relevé est contrôlé : son solde de départ plus ses opérations doit donner son solde final. Les relevés d'un même compte doivent aussi se suivre sans trou.</p>
+  <div id="stList"></div>
+</div></section>
+
+<section class="band" data-tab="epargne" hidden><div class="wrap">
+  <h1 id="savTitle">Bilan d'épargne</h1>
+  <p class="lead">Règle du jeu : ce qui part vers l'épargne est un bon point, tout ce qui revient de l'épargne vers le compte courant est un mauvais point, quelle qu'en soit la raison.</p>
+  <div class="kpis" id="savKpis"></div>
+  <div id="savAccts" class="sm accl"></div>
+  <div class="legend"><span><i style="background:var(--ok)"></i>Versé vers l'épargne</span><span><i style="background:var(--cr)"></i>Retiré de l'épargne</span><span><i style="background:var(--ink);border-radius:50%"></i>Solde net du mois</span></div>
+  <div class="fig"><svg id="chSav" role="img" aria-label="Épargne versée et retirée par mois"></svg></div>
+  <h2>Mois par mois</h2>
+  <div class="scroll"><table class="stack" id="tSav"><thead><tr><th>Mois</th><th class="num">Versé</th><th class="num">Retiré</th><th class="num">Retraits</th><th class="num">Net</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+  <h2>Chaque retrait</h2>
+  <div class="scroll"><table class="stack" id="tPull"><thead><tr><th>Date</th><th>Note</th><th class="num">Montant</th><th>Dépensé le même jour</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<style>
+.cheese{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}@media(max-width:800px){.cheese{grid-template-columns:minmax(0,1fr)}}
+.donut{aspect-ratio:1;max-width:380px;width:100%;margin:0 auto}.donut svg{width:100%;height:100%;display:block}
+.props{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:14px}
+.prop{border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:16px;display:flex;flex-direction:column;gap:8px}.prop .donut{max-width:170px}.prop.real{border:2px solid var(--pr)}
+.prow{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;border-bottom:1px solid var(--line);padding:4px 0}
+</style>
+<section class="band" data-tab="categories" hidden><div class="wrap">
+  <h1 id="catTitle">Où part l'argent</h1>
+  <p class="lead" id="catLead"></p>
+  <div class="cheese"><div class="donut"><svg id="dReal" viewBox="0 0 200 200" role="img" aria-label="Répartition des dépenses par catégorie"></svg></div>
+    <div class="scroll"><table id="tCat"><thead><tr><th>Catégorie</th><th class="num">/ mois</th><th class="num">Part</th></tr></thead><tbody></tbody></table></div></div>
+  <h2>Propositions de répartition de ton revenu</h2>
+  <p class="lead">Chaque fromage partage ton revenu entre besoins, envies et épargne. Le premier est ta réalité ; les autres sont des modèles. Entre parenthèses : l'écart avec ta réalité. « Appliquer » ajuste tes budgets par catégorie, sans toucher au loyer.</p>
+  <div class="legend"><span><i style="background:var(--pr)"></i>Besoins</span><span><i style="background:var(--pr2)"></i>Envies</span><span><i style="background:var(--ok)"></i>Épargne</span></div>
+  <div class="props" id="props"></div>
+  <p class="sm mut" id="propMsg" aria-live="polite"></p>
+</div></section>
+
+<style>
+.heat{display:grid;grid-template-columns:64px repeat(7,minmax(0,1fr));gap:3px;font-size:12.5px}.heat div{min-height:32px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}.heat .h{color:var(--mut);justify-content:flex-start}
+.habits{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px}.habit{padding:14px 0;border-bottom:1px solid var(--line)}.habit b:first-child{font-size:17px}
+.hbar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:5px 0;font-size:14.5px}.hbar .b{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.hbar .b i{display:block;height:100%;background:var(--grad)}
+</style>
+<section class="band" data-tab="habitudes" hidden><div class="wrap">
+  <h1 id="habTitle">Tes habitudes</h1>
+  <p class="lead">D'après l'heure et le lieu inscrits par la banque (paiements Bancontact ; les paiements Mastercard n'ont pas d'heure). Une habitude = un même commerçant au moins 3 fois, sur au moins 2 semaines.</p>
+  <p id="small" style="margin:14px 0 0;max-width:70ch"></p>
+  <h2>Habitudes détectées</h2>
+  <div class="habits" id="habits"></div>
+  <h2>Quand tu paies</h2>
+  <p class="sm mut">Nombre d'achats par jour et tranche horaire ; plus la case est foncée, plus le montant est élevé (détail au survol).</p>
+  <div class="scroll"><div class="heat" id="heat" style="min-width:440px"></div></div>
+  <h2>Où tu paies</h2>
+  <div id="places"></div>
+</div></section>
+
+<style>
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:12px 0}
+.gcard{border:1px solid var(--line);border-left:6px solid var(--pr);border-radius:16px;box-shadow:var(--sh);padding:14px;display:flex;flex-direction:column;gap:8px}
+.gcard input,.gcard select{width:100%}.gcard .stats{display:flex;justify-content:space-between;gap:8px;font-size:14px;flex-wrap:wrap}
+.person{border-bottom:1px solid var(--line);padding:8px 0}
+.shares{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px}
+.share{border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.share.done{border:2px solid var(--ok)}.share .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.share .top b{font:700 17px/1.2 Montserrat,sans-serif;overflow-wrap:anywhere}
+.share .amt2{font:800 20px/1 Montserrat,sans-serif;white-space:nowrap}
+.split{height:10px;border-radius:5px;background:var(--line);overflow:hidden;display:flex}.split i{display:block;height:100%}
+.lk{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14.5px;padding:4px 0;border-bottom:1px dashed var(--line)}.lk button{min-height:34px;padding:0 12px;font-size:13px}
+.sugg{background:color-mix(in srgb,var(--ok) 8%,var(--bg));border-radius:12px;padding:8px 10px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}.sugg button{min-height:36px;font-size:13.5px}
+.share select,.share input{min-height:40px;font-size:15px;width:100%}.share .row{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center}
+.phead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:10px;align-items:center}
+.pbtn{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:6px 4px;border-radius:6px;min-height:44px;align-items:center}.pbtn:focus-visible{outline:3px solid var(--pr)}
+.pbtn b{font-size:16.5px;overflow-wrap:anywhere}.pbtn .num{font-size:15px}
+.pdet{padding:8px 4px 4px;display:grid;gap:8px}.pdet .row2{font-size:14.5px}
+.chip{display:inline-block;font-size:12.5px;border-radius:999px;padding:1px 9px;background:var(--soft);color:var(--mut);margin-left:6px;vertical-align:2px}
+@media(max-width:600px){.phead{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" data-tab="personnes" hidden><div class="wrap">
+  <h1 id="pplTitle">Personnes</h1>
+  <p class="lead">Chaque personne à qui tu as fait un virement, ou qui t'en a fait un. Regroupe-les (colocation, club, parents…) et lie un groupe à une catégorie. Un groupe « Parents » lié à Revenus compte leurs virements comme de l'argent qui rentre : tous ses virements y seront classés, et ce qu'on te rembourse vient en déduction.</p>
+  <h2>Groupes</h2>
+  <div class="gcards" id="groups"></div>
+  <form id="gNew" class="filters" style="align-items:stretch"><input id="gName" placeholder="Nom du groupe, ex. Coloc" aria-label="Nom du nouveau groupe" required><select id="gCat" aria-label="Catégorie liée"></select><button class="pri">Créer le groupe</button></form>
+  <h2 id="shTitle">Dépenses partagées</h2>
+  <p class="lead">Tes grosses dépenses de loisirs et de sorties. Quand quelqu'un te rembourse sa part, lie son virement à la dépense : il est déduit de la bonne catégorie, et ton budget loisirs ne compte plus que ta part.</p>
+  <div class="kpis" id="shKpis"></div>
+  <div class="filters"><select id="shF" aria-label="Dépenses proposées"><option value="lois">Loisirs et sorties de 20 € ou plus</option><option value="all">Toutes les dépenses de 20 € ou plus</option><option value="linked">Seulement celles déjà liées</option></select></div>
+  <div class="shares" id="shares"></div>
+  <p><button id="shMore" hidden>Afficher plus</button></p>
+  <h2>Personnes</h2>
+  <div class="filters"><input id="pq" type="search" placeholder="Rechercher une personne ou une communication" aria-label="Rechercher une personne"><select id="pf" aria-label="Filtrer par groupe"></select></div>
+  <p class="sm mut" id="pCount"></p>
+  <div id="people"></div>
+  <div id="hiddenP" class="sm" style="margin-top:18px"></div>
+</div></section>
+
+<style>
+.cmpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 6px}
+.cmp{border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.cmp .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cmp .two b{display:block;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.cmp .two span{font-size:13px;color:var(--mut)}
+.q{display:inline-block;font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 10px;align-self:flex-start}.q.bonne{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.q.moyenne{background:color-mix(in srgb,#d98a00 18%,transparent);color:light-dark(#9a6200,#f2b84b)}.q.faible{background:color-mix(in srgb,var(--cr) 14%,transparent);color:var(--cr)}
+.dots{margin-top:8px}.vals b,.vals .nw{white-space:nowrap}.drow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,15em);gap:6px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.drow .lab2 b{display:block}.track{position:relative;height:28px}.track::before{content:"";position:absolute;left:0;right:0;top:13px;height:2px;background:var(--line);border-radius:1px}
+.mk{position:absolute;top:7px;width:14px;height:14px;margin-left:-7px;border-radius:50%}.mk.me{background:var(--pr);box-shadow:0 0 0 3px color-mix(in srgb,var(--pr) 25%,transparent);z-index:2}.mk.be{border:2.5px solid var(--ink);background:var(--bg)}.mk.bx{border-radius:2px;transform:rotate(45deg);background:var(--mut);width:11px;height:11px;margin-left:-5.5px;top:8.5px}
+.vals{font-size:14px;font-variant-numeric:tabular-nums;text-align:right;line-height:1.45}.vals .d{font-weight:700}
+.axis{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,15em);gap:16px;font-size:12.5px;color:var(--mut)}.axis div{display:flex;justify-content:space-between}
+@media(max-width:700px){.drow{grid-template-columns:minmax(0,1fr)}.vals{text-align:left}.axis{display:none}}
+.method li{margin:6px 0}
+</style>
+<section class="band" data-tab="monde" hidden><div class="wrap">
+  <h1 id="worldTitle">Toi et les ménages belges</h1>
+  <p class="lead">Ce que les statistiques publiques permettent vraiment de comparer, avec pour chaque comparaison son niveau de fiabilité. Tes dépenses exceptionnelles y sont réparties sur 12 mois, comme dans l'enquête de Statbel qui mesure une année entière.</p>
+  <div class="cmpg" id="worldKpis"></div>
+  <h2>Où va ton argent, comparé aux ménages</h2>
+  <p class="lead" id="worldLead"></p>
+  <div class="legend"><span><i style="background:var(--pr);border-radius:50%"></i>Toi</span><span><i style="background:var(--bg);border:2.5px solid var(--ink);border-radius:50%;box-sizing:border-box"></i>Belgique 2024</span><span><i style="background:var(--mut);transform:rotate(45deg);width:10px;height:10px"></i>Bruxelles 2024</span></div>
+  <div class="dots" id="worldBars"></div>
+  <details class="method" style="margin-top:22px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600">Méthode et limites</summary><ul id="worldMethod"></ul></details>
+  <h3 style="margin-top:22px">Sources</h3>
+  <ul class="sm" id="sources"></ul>
+</div></section>
+
+<style>
+#objectifs-plan{background:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.bar{position:relative;height:10px;background:var(--line);border-radius:5px;min-width:70px}.bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--pr)}.bar>i.over{background:var(--cr)}.bar>em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.bud{width:92px;text-align:right;min-height:40px}
+@media(max-width:600px){#tBud thead{display:none}#tBud tr{display:grid;grid-template-columns:minmax(0,1fr) 92px;grid-template-areas:"n b" "a b" "r r";gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}#tBud td{border:0;padding:0;text-align:left}#tBud td:nth-child(1){grid-area:n;font-weight:600}#tBud td:nth-child(2){grid-area:a;color:var(--mut);font-size:14px}#tBud td:nth-child(2)::after{content:" de moyenne par mois"}#tBud td:nth-child(3){grid-area:r;padding-top:6px}#tBud td:nth-child(4){grid-area:b;align-self:center}}
+@media(max-width:600px){#tTx thead{display:none}#tTx tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l m" "d d" "c t";gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}#tTx td{border:0;padding:0;text-align:left}#tTx td:nth-child(1){grid-area:d;font-size:13px;color:var(--mut)}#tTx td:nth-child(2){grid-area:l}#tTx td:nth-child(3){grid-area:c}#tTx td:nth-child(4){grid-area:t;justify-self:end}#tTx td:nth-child(5){grid-area:m;font-weight:600}#tTx td select{max-width:100%;width:100%}#tTx td:empty{display:none}}
+.result{background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:20px}.result .big{font-size:clamp(34px,5vw,46px);font-weight:600;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row2 b{flex:none}.accl .row2{flex-wrap:wrap}.accl .row2 b{flex:1 1 auto;text-align:right;white-space:normal}.row2{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);align-items:center}
+.goal{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;padding:14px 0;border-bottom:1px solid var(--line)}.goal .field{margin:0}.goal input{width:100%}.goal .out{grid-column:1/-1;font-size:14.5px}
+@media(max-width:760px){.goal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.goal .field:first-child{grid-column:1/-1}}
+.prog{height:8px;background:var(--line);border-radius:4px;margin:6px 0}.prog i{display:block;height:100%;background:var(--grad);border-radius:4px}
+</style>
+<section data-tab="objectifs" hidden>
+ <div class="band" id="objectifs-plan"><div class="wrap">
+  <h1>Budgets mensuels</h1>
+  <p class="lead">Moyenne réelle (hors ponctuelles) face au budget que tu fixes. Le trait noir est le budget ; la barre devient rouge quand tu le dépasses.</p>
+  <div class="cols">
+    <div class="scroll"><table id="tBud"><thead><tr><th>Catégorie</th><th class="num">Moyenne / mois</th><th style="width:30%">Réel vs budget</th><th class="num">Budget</th></tr></thead><tbody></tbody></table>
+      <p style="display:flex;gap:10px;flex-wrap:wrap"><button id="budAvg">Budgets = mes moyennes</button><button id="budCut">Tout réduire de 10 %</button></p></div>
+    <aside class="result" aria-live="polite"><div class="field"><label for="prov">Réserve mensuelle pour dépenses exceptionnelles et annuelles (€)</label><input id="prov" type="number" step="5" min="0" inputmode="decimal"><span class="sm mut" id="provNote"></span></div><p class="mut sm" style="margin:0 0 4px">Épargne possible avec ces budgets</p><div class="big" id="cap">–</div><p class="sm" id="capNote"></p><div id="capRows"></div></aside>
+  </div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <h1 id="goalTitle">Objectifs d'épargne</h1>
+  <p class="lead">L'outil calcule l'effort mensuel nécessaire et, avec l'épargne possible, la date réelle d'arrivée. Les objectifs sont financés dans l'ordre de la liste.</p>
+  <p class="sm mut" id="goalSample"></p>
+  <div id="goals"></div>
+  <p><button id="addGoal">Ajouter un objectif</button></p>
+  <div class="legend" style="margin-top:20px"><span><i style="background:var(--pr)"></i>Avec tes budgets</span><span><i style="background:var(--mut)"></i>Au rythme réel (ce que tu as vraiment épargné)</span><span><i style="background:var(--ok)"></i>Objectifs cumulés</span></div>
+  <div class="fig" style="min-height:300px"><svg id="chProj" role="img" aria-label="Projection de l'épargne sur 24 mois"></svg></div>
+ </div></div>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.filters input{flex:1 1 220px}
+#tTx td select{min-height:38px;max-width:220px;font-size:14px}#tTx td select[data-f]{max-width:130px}
+</style>
+<section class="band" data-tab="transactions" hidden><div class="wrap">
+  <h1>Transactions</h1>
+  <p class="lead">Change la catégorie d'une ligne : la règle vaut pour tout ce commerçant, prochains relevés compris. « Type » : une dépense ponctuelle sort des moyennes ; une annuelle compte pour 1/12 de son montant chaque mois.</p>
+  <div class="filters"><input id="q" type="search" placeholder="Rechercher un commerçant, un lieu, une note…" aria-label="Rechercher"><select id="fc" aria-label="Filtrer par catégorie"></select><select id="fm" aria-label="Filtrer par mois"></select><select id="fa" aria-label="Filtrer par compte"></select></div>
+  <p class="sm mut" id="txCount"></p>
+  <div class="scroll"><table id="tTx"><thead><tr><th>Date</th><th>Libellé</th><th>Catégorie</th><th>Type</th><th class="num">Montant</th></tr></thead><tbody></tbody></table></div>
+  <p><button id="more" hidden>Afficher plus</button></p>
+</div></section>
+
+<style>
+.ans{border-top:2px solid var(--pr);padding-top:14px;margin-top:18px;max-width:75ch}.ans h3{margin-top:1em}.ans li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0}.step{border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:16px;display:flex;flex-direction:column;gap:10px}
+</style>
+<section class="band" data-tab="analyse" hidden><div class="wrap">
+  <h1>Analyse personnelle</h1>
+  <p class="lead">Copie le prompt dans Claude (claude.ai ou l'app), puis colle sa réponse ici. Claude reçoit un résumé chiffré de tes finances : moyennes, épargne, habitudes, objectifs. Ni IBAN, ni nom de personne, ni libellé bancaire brut. Il répond par un diagnostic et un plan d'action.</p>
+  <div class="steps">
+    <div class="step" id="askBox" hidden><b>Demander directement</b><span class="sm mut">La réponse s'affiche ici, sans copier-coller.</span><button class="pri" id="askBtn">Ask Claude</button></div>
+    <div class="step"><b>1. Copier le prompt</b><span class="sm mut">À coller dans une conversation avec Claude.</span><button id="copyPrompt">Copier le prompt</button><a class="sm" href="https://claude.ai/new">Ouvrir claude.ai</a></div>
+    <div class="step"><b>2. Coller la réponse</b><span class="sm mut">Le bouton demande l'accès au presse-papiers ; si c'est refusé, colle dans le cadre (Ctrl+V ou appui long).</span><button id="pasteBtn">Coller depuis le presse-papiers</button></div>
+  </div>
+  <textarea id="ansIn" placeholder="Colle ici la réponse de Claude…" aria-label="Réponse de Claude" style="min-height:140px;font:15px/1.5 Literata,Georgia,serif"></textarea>
+  <p style="display:flex;gap:10px;flex-wrap:wrap"><button id="ansSave">Enregistrer l'analyse</button><span class="sm mut" id="ansMsg" aria-live="polite" style="align-self:center"></span></p>
+  <details><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">Voir le prompt</summary><textarea id="promptView" readonly style="min-height:260px"></textarea></details>
+  <div id="ansOut"></div>
+  <div id="ansHist" class="sm"></div>
+</div></section>
+</main>
+
+<script>
+// Shared parser + categoriser for Belfius statements (used by node tests and the page)
+const FIN = (() => {
+  const CATS = [
+    {id:'revenus',   n:'Revenus',            kind:'in'},
+    {id:'rembours',  n:'Remboursements reçus',kind:'in'},
+    {id:'epargne',   n:'Épargne (transferts)',kind:'save'},
+    {id:'logement',  n:'Logement',           kind:'fix'},
+    {id:'abos',      n:'Abonnements & télécom',kind:'fix'},
+    {id:'courses',   n:'Courses',            kind:'var'},
+    {id:'midi',      n:'Repas au travail',   kind:'var'},
+    {id:'transport', n:'Transport',          kind:'var'},
+    {id:'sorties',   n:'Restos & sorties',   kind:'var'},
+    {id:'loisirs',   n:'Loisirs & culture',  kind:'var'},
+    {id:'amis',      n:'Partages entre amis',kind:'var'},
+    {id:'shopping',  n:'Shopping',           kind:'var'},
+    {id:'velo',      n:'Vélo',               kind:'var'},
+    {id:'sante',     n:'Santé & soins',      kind:'var'},
+    {id:'admin',     n:'Impôts & administration',kind:'var'},
+    {id:'etudes',    n:'Études & formation', kind:'var'},
+    {id:'divers',    n:'Divers',             kind:'var'},
+    {id:'interne',   n:'Virements entre mes comptes', kind:'save'},
+    {id:'interets',  n:'Intérêts et primes d\'épargne', kind:'save'},
+  ];
+  const RULES = [
+    ['divers', /RETRAIT D'ESPECES/],
+    ['logement', /loyer/i],
+    ['abos', /ANTHROPIC|GOOGLE|ORANGE|PROXIMUS|TELENET|SPOTIFY|NETFLIX|WIKIMEDIA|APPLE\.COM/i],
+    ['midi', /CANTINE|CAFETERIA|SODEXO|ALDHUIS|RESTAURANT D'ENTREPRISE/i],
+    ['courses', /INTERMARCHE|BEES COOP|ALDI|LIDL|SPAR|CRF |CARREFOUR|DELHAIZE|COLRUYT|CLP |\bCLP\b|SHOP AND GO|SHOP METRO|BOULANGERIE|PAIN D|FARM |LUSONGA|OKAY|PROXY/i],
+    ['transport', /SNCB|NMBS|STIB|BOLT|APP TEC|TEC |WOLF .*SHARING|ESSENCE|VILLO|CAMBIO/i],
+    ['sorties', /PIZZ|BAR |BRASSERIE|ENOTECA|SUSH|UBER.*EATS|FRITES|NOUVEAU PONT|CEST SI BON|GLACETRONOME|L'ATELIER|FAZOEGE|LOUISE GENVAL|CAFE|RESTO/i],
+    ['loisirs', /PISCINE|VERTICAL|DICE|FESTIVAL|LIBRAIRIE|CIACO|DRAGON TOYS|WAER WATERS|CENTSUCRES|MAZY|CINE|THEATRE/i],
+    ['velo', /VELO|BIKE|BICYCLE|DECATHLON/i],
+    ['sante', /PHARMACIE|PSYCHOLOGUE|COIFFURE|MEDEC|DENTIST|MUTUALIT/i],
+    ['admin', /SPF FINANCES|ADMINISTRATION COMMUNALE|AMENDE/i],
+    ['etudes', /MINERVAL|DROITS D'INSCRIPTION|SYLLABUS|HAUTE ECOLE|HENALLUX|HELMO|HELHA|HEPL|UCLOUVAIN|\bULB\b|ULIEGE|UNAMUR|UMONS|PRESSES UNIV|COURS DU SOIR/i],
+    ['shopping', /VINTED|ZALANDO|AMAZON|FNAC|IKEA|HEMA/i],
+  ];
+  const CP = {'1000':'Bruxelles-ville','1020':'Laeken','1030':'Schaerbeek','1040':'Etterbeek','1050':'Ixelles','1060':'Saint-Gilles','1070':'Anderlecht','1080':'Molenbeek','1081':'Koekelberg','1082':'Berchem-Ste-Agathe','1083':'Ganshoren','1090':'Jette','1120':'Neder-over-Heembeek','1130':'Haren','1140':'Evere','1150':'Woluwe-St-Pierre','1160':'Auderghem','1170':'Watermael-Boitsfort','1180':'Uccle','1190':'Forest','1200':'Woluwe-St-Lambert','1210':'Saint-Josse','1348':'Louvain-la-Neuve','1332':'Genval','5000':'Namur','5100':'Jambes','1702':'Groot-Bijgaarden','1341':'Céroux-Mousty','5081':'Meux'};
+  const ALIAS = [[/LOYER/i,'Loyer'],[/CLP /i,'Colruyt'],[/^STIB/i,'STIB'],[/SNCB|NMBS/i,'SNCB'],[/^BOLT/i,'Bolt'],[/^APP TEC/i,'TEC'],[/ANTHROPIC/i,'Anthropic (Claude)'],[/GOOGLE/i,'Google'],[/INTERMARCHE/i,'Intermarché'],[/BEES COOP/i,'BEES coop'],[/^ALDI/i,'Aldi'],[/^LIDL/i,'Lidl'],[/^CRF |CARREFOUR/i,'Carrefour'],[/SHOP AND GO/i,'Shop & Go'],[/DECATHLON/i,'Decathlon'],[/^ORANGE/i,'Orange'],[/UBER.*EATS/i,'Uber Eats'],[/VINTED/i,'Vinted'],[/CEST SI BON/i,"C'est si Bon"],[/GINETTE/i,'Ginette Bar'],[/PISCINE NEPTUNIUM/i,'Piscine Neptunium'],[/FAZOEGE/i,'Fazoege'],[/WIKIMEDIA/i,'Wikimedia']];
+  const title = s => s.toLowerCase().replace(/(^|[\s\-'(])(\p{L})/gu, (a, b, c) => b + c.toUpperCase());
+  function pretty(m){ for (const [re, n] of ALIAS) if (re.test(m)) return n; const x = m.replace(/\b\d{5,}\b/g,'').replace(/\s+/g,' ').trim(); return /[a-z]/.test(x) ? x : title(x); }
+  const num = s => parseFloat(s.replace(/\./g,'').replace(',','.'));
+  const iso = d => d.split('-').reverse().join('-');
+  const HDR = /^(\d{4}) (\d\d-\d\d-\d{4}) \(VAL\. (\d\d-\d\d-\d{4})\) ([+-]) ?([\d.]+,\d\d)$/;
+  const IBAN = /[A-Z]{2}\d{2}(?: \d{4}){2,7}(?: \d{1,3})?(?= )/;
+
+  function clean(raw){
+    let d = raw.replace(/\s+/g,' ').trim(), m;
+    if (/RETRAIT D'ESPECES/.test(d)) return "Retrait d'espèces";
+    if ((m = d.match(/BANCONTACT - ACHAT - (.+?) - \d{4} /))) return m[1].trim();
+    if ((m = d.match(/PAIEMENT DEBITMASTERCARD (?:VIA [\w ]+? )?\d\d\/\d\d (.+?) [\d.]+,\d\d EUR/))) return m[1].replace(/\s+[A-Z]{2}$/,'').trim();
+    if ((m = d.match(/APP BELFIUS MOBILE - (.+?) P2P/))) return m[1].trim()+' (P2P)';
+    if ((m = d.match(/APP BELFIUS MOBILE A (.+?) LE \d/))) return m[1].trim();
+    if ((m = d.match(/DOMICILIATION EUROPEENNE \d+ POUR (.+?) COMMUNICATION/))) return m[1].trim();
+    if ((m = d.match(new RegExp('(?:VERS|DU|DE|POUR) ' + IBAN.source + ' (.+)$')))) {
+      return m[1].replace(/REF\. :.*$/,'').replace(/VERS BE.*$/,'').replace(/\+\+\+.*$/,'').replace(/Wero .*$/,'').trim();
+    }
+    return d.replace(IBAN,'').slice(0,60);
+  }
+
+  const ORG = /ADMINISTRATION|\bSPF\b|FINANCES|COMMUNE|SCOMM|SPRL|\bSRL\b|\bSA\b|\bNV\b|\bBV\b|ASBL|\bVZW\b|PSYCHOLOGUE|CLINIQUE|UNIVERSIT|ORANGE|BELFIUS|MUTUALIT|ASSURANCE|SOCIETE|COMPANY|\bSHOP\b|STORE|SERVICE|HOPITAL|ECOLE|SECURITE|\bINAMI\b|FONDATION/i;
+  const PART = /^(van|von|de|den|der|du|des|le|la|di|da|del|ten|ter|vanden|vander|d'|t')$/i;
+  function splitName(rest){
+    const w = rest.split(' ').filter(Boolean);
+    while (w.length && /^(MLLE|MME|MR|M\.|MONSIEUR|MADAME|MEVR|DHR|MEVROUW|DE HEER)$/i.test(w[0])) w.shift();
+    if (!w.length || ORG.test(rest)) return null;
+    const n = [w[0]]; let i = 1;
+    while (i < w.length && PART.test(w[i])) n.push(w[i++]);
+    if (i < w.length) n.push(w[i++]);
+    const nm = n.join(' ');
+    return { name: nm === nm.toUpperCase() ? title(nm) : nm, memo: w.slice(i).join(' ') };
+  }
+  function counterpart(d){
+    let m;
+    if (!/VIREMENT|VERSEMENT|ORDRE PERMANENT|P2P MOBILE|PAIEMENT VIA VOTRE APP/.test(d)) return null;
+    if ((m = d.match(/MOBILE - (.+?) P2P MOBILE/))) return ORG.test(m[1]) ? null : { name: m[1].trim(), memo: '' };
+    if ((m = d.match(/APP BELFIUS MOBILE A (.+?) LE \d/))) return ORG.test(m[1]) ? null : { name: m[1].trim(), memo: (d.match(/ BE\d\d(?: \d{4}){3} (.+)$/) || [])[1] || '' };
+    if ((m = d.match(new RegExp('(?:VERS|DE|POUR) ' + IBAN.source + ' (.+)$')))) return splitName(m[1].replace(/REF\. :.*$/,'').replace(/VERS [A-Z]{2}\d{2}.*$/,'').replace(/\+\+\+.*$/,'').replace(/Wero .*$/,'').trim());
+    return null;
+  }
+  // lines: array of text lines of a statement. ownIbans: Set (mutated)
+  function parse(lines, ownIbans){
+    ownIbans = ownIbans || new Set();
+    const tx = []; let cur = null, skip = false, acct = '', holder = '', bal = [], type = '', prod = '';
+    lines.forEach((l, i) => {
+      l = l.replace(/\s+/g,' ').trim(); if (!l) return;
+      if (!type && /^Compte (courant|d.?[ée]pargne|[ée]pargne)\b/i.test(l)) {
+        type = /pargne/i.test(l) ? 'epargne' : 'courant';
+        prod = (lines[i-1] || '').replace(/\s+/g,' ').trim();
+        if (!holder && lines[i+1]) holder = lines[i+1].replace(/\s+/g,' ').trim();
+      }
+      if (/^Belfius Banque SA/.test(l)) { skip = true; return; }
+      if (skip) { const a = l.match(/^-{5,} ([A-Z]{2}\d\d(?: \d{4}){3})/); if (a) { skip = false; acct = a[1].replace(/ /g,''); } return; }
+      let s = l.match(/^SOLDE AU (\d\d-\d\d-\d{4}).*EUR ([+-]) ?([\d.]+,\d\d)/);
+      if (s) { bal.push({d:iso(s[1]), v:(s[2]==='-'?-1:1)*num(s[3])}); cur = null; return; }
+      if (/^CE PRODUIT|^PLUS D'INFOS|^COMMUNICATION PRODUIT/.test(l)) { cur = null; return; }
+      const h = l.match(HDR);
+      if (h) { cur = {n:+h[1], d:iso(h[2]), v:iso(h[3]), a:(h[4]==='-'?-1:1)*num(h[5]), raw:''}; tx.push(cur); return; }
+      if (cur) cur.raw += (cur.raw ? ' ' : '') + l;
+    });
+    tx.forEach(t => {
+      const d = t.raw.replace(/\s+/g,' ');
+      const ib = (d.match(new RegExp('(?:VERS|DU|DE|POUR) (' + IBAN.source + ') '))||[])[1];
+      const ibn = ib ? ib.replace(/ /g,'') : '';
+      if (/^VERSEMENT DU /.test(d) && ibn) ownIbans.add(ibn);
+      if (ibn) t.cpi = ibn.slice(-4);
+      t.acc = acct.slice(-4);
+      if (/INTERETS?|PRIME DE (FIDELITE|BASE)|PRIME D.ACCROISSEMENT/i.test(d) && !ibn && t.a > 0) t.int = true;
+      t.own = !!(ibn && ownIbans.has(ibn)) || (!!holder && /VIREMENT/.test(d) && new RegExp(holder.replace(/\s+/g,'\\s+'),'i').test(d) && /epargne/i.test(d));
+      t.m = clean(d);
+      t.k = t.own ? 'Compte épargne' : pretty(t.m);
+      let w = d.match(/BANCONTACT - [^-]+ - .+? - (\d{4}) (.+?) ([A-Z]{2}) - (\d\d)\/(\d\d)\/(\d\d) (\d\d:\d\d)/);
+      if (w) { t.td = '20' + w[6] + '-' + w[5] + '-' + w[4]; t.h = w[7]; t.loc = /VIA INTERNET/.test(d) ? 'En ligne' : (CP[w[1]] || title(w[2].replace(/- /g,'-'))); }
+      else if ((w = d.match(/PAIEMENT DEBITMASTERCARD (VIA [\w ]+? )?(\d\d)\/(\d\d) (.+?) ([A-Z]{2}) [\d.]+,\d\d EUR/))) {
+        t.td = t.d.slice(0,4) + '-' + w[3] + '-' + w[2]; if (t.td > t.d) t.td = (+t.d.slice(0,4) - 1) + t.td.slice(4);
+        const words = w[4].trim().split(' ');
+        t.loc = w[5] !== 'BE' || /eCommerce/.test(w[1] || '') ? 'En ligne' : ({'Louvain-Neuve':'Louvain-la-Neuve','Bruxelles':'Bruxelles-ville','Ottignies-Lou':'Ottignies'}[title(words[words.length - 1])] || title(words[words.length - 1]));
+        if (w[5] === 'BE' && words.length > 1 && !/eCommerce/.test(w[1] || '')) { t.m = words.slice(0, -1).join(' '); t.k = pretty(t.m); }
+      }
+      const memo = holder ? (d.match(new RegExp(holder.replace(/\s+/g,'\\s+') + ' (.+)$','i'))||[])[1] : '';
+      t.memo = t.own && memo ? memo.trim() : '';
+      if (t.own) t.m = 'Compte épargne';
+      t.c = categorize(t, d);
+      if (!t.own && t.c !== 'revenus') { const cp = counterpart(d); if (cp && cp.name) { t.cp = cp.name; if (cp.memo) t.cmemo = cp.memo; } }
+      t.id = acct.slice(-4) + '-' + t.d.slice(0,4) + '-' + String(t.n).padStart(4,'0');
+      delete t.raw;
+    });
+    return {tx, acct: acct.slice(-4), holder, bal, type: type || 'courant', prod: prod && !/^Belfius Banque/i.test(prod) ? prod : ''};
+  }
+
+  function categorize(t, d){
+    if (t.own) return 'epargne';
+    if (t.a > 0) return /SALAIRE|REMUNERATION|TRAITEMENT|SALARY|LOON|WEDDE|PECULE|ALLOCATION/i.test(d) || t.a >= 800 ? 'revenus' : 'rembours';
+    const hay = t.m + ' ' + d;
+    for (const [c, re] of RULES) if (re.test(hay)) return c;
+    if (/VIREMENT|P2P|PAIEMENT VIA VOTRE APP/.test(d)) return 'amis';
+    return 'divers';
+  }
+
+  // Context rule: a cash withdrawal / P2P paid the same day right after an own top-up labelled "vélo/bike"
+  function contextFix(tx){
+    tx.forEach((t, i) => {
+      if (t.c !== 'amis' && t.c !== 'divers') return;
+      const prev = tx.slice(Math.max(0,i-2), i).reverse().find(p => p.own && p.d === t.d && p.a > 0 && Math.abs(p.a + t.a) < 0.01);
+      if (prev && /velo|bike/i.test(prev.memo)) t.c = 'velo';
+    });
+    return tx;
+  }
+  return {CATS, RULES, parse, contextFix, clean, splitName};
+})();
+if (typeof module !== 'undefined') module.exports = FIN;
+
+</script>
+<script>
+{
+const BASE = [], BASE_ST = [];
+const KEY = 'mes-finances-v1';
+const CATS = FIN.CATS, CN = Object.fromEntries(CATS.map(c => [c.id, c]));
+const SPEND = CATS.filter(c => c.kind === 'fix' || c.kind === 'var');
+const COL = {logement:'#fe3c72',abos:'#8b5cf6',courses:'#0ca678',midi:'#7dd3b0',transport:'#ff7a1a',sorties:'#e5243b',loisirs:'#3b82f6',amis:'#ffb39b',shopping:'#6b7280',velo:'#84cc16',sante:'#06b6d4',admin:'#374151',etudes:'#f59e0b',divers:'#c4c8cf'};
+const NEED = {logement:1,courses:1,transport:1,sante:1,admin:1,midi:1,etudes:1};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = (v, d = 0) => new Intl.NumberFormat('fr-BE', {style:'currency', currency:'EUR', maximumFractionDigits:d, minimumFractionDigits:d}).format(v);
+const pct = v => (Math.round(v * 10) / 10).toLocaleString('fr-BE') + ' %';
+const MOIS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const JOURS = ['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'];
+const dt = s => new Date(s + 'T12:00:00');
+const fmtD = s => { const d = dt(s); return d.getDate() + ' ' + MOIS[d.getMonth()]; };
+const monthName = k => { const [y, m] = k.split('-'); return MOIS[m - 1] + ' ' + y; };
+function niceStep(range, n) { const raw = range / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; }
+const kfmt = v => Math.abs(v) >= 1000 ? (Math.round(v / 100) / 10).toLocaleString('fr-BE') + ' k€' : Math.round(v).toLocaleString('fr-BE') + ' €';
+const HALO = 'style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round"';
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+
+function defaults() { return { extra: [], extraSt: [], ov: {}, rules: {}, budgets: null, income: null, rate: 20, goals: null, region: 'bxl', incX: false, need: null, answers: [], freq: {}, sw: {}, swDone: false, groups: [], pgrp: {}, pname: {}, notP: {}, prov: null, links: {}, owed: {}, accounts: {} }; }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') return Object.assign(defaults(), s); } catch (e) {} return defaults(); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+let S = load();
+if (!S.freq) S.freq = {};
+if (!S.sw) S.sw = {};
+['pgrp', 'pname', 'notP', 'links', 'owed', 'accounts'].forEach(k => { if (!S[k]) S[k] = {}; }); if (!S.groups) S.groups = []; delete S.profile;
+const groupOf = p => p && S.pgrp[p] ? S.groups.find(g => g.id === S.pgrp[p]) : null;
+const gkey = t => { const g = groupOf(t.pers); return g ? '__g:' + g.id : t.c === 'amis' ? '__amis' : t.k; };
+const txType = t => (S.ov[t.id] && S.ov[t.id].f) || S.freq[gkey(t)] || (oneOff(t) ? 'x' : 'n');
+const nature = t => { const w = S.sw[gkey(t)]; return w && (w.t === 'need' || w.t === 'want') ? w.t === 'need' : isNeed(t.c); };
+const isNeed = c => (S.need && c in S.need) ? S.need[c] : !!NEED[c];
+
+function oneOff(t) { return t.c === 'admin' || (t.c === 'velo' && t.a <= -100) || (t.a <= -400 && !['logement','epargne'].includes(t.c)); }
+const ATYPE = { courant: 'Compte courant', epargne: 'Compte épargne', off: 'Ne pas suivre' };
+const tcase = s => s.toLowerCase().replace(/(^|[\s\-'])(\p{L})/gu, (a, b, c) => b + c.toUpperCase());
+const allSt = () => [...BASE_ST, ...S.extraSt];
+function syncAccounts(raw) {
+  allSt().forEach(st => { if (!st.acc || S.accounts[st.acc]) return; S.accounts[st.acc] = { type: st.type || 'courant', name: st.prod ? tcase(st.prod) : ATYPE[st.type || 'courant'] }; });
+  raw.forEach(t => { if (t.acc && !S.accounts[t.acc]) S.accounts[t.acc] = { type: 'courant', name: 'Compte courant' }; if (t.own && t.cpi && !S.accounts[t.cpi]) S.accounts[t.cpi] = { type: 'epargne', name: 'Compte épargne', auto: true }; });
+}
+const accName = k => (S.accounts[k] && S.accounts[k].name || 'Compte') + ' ••' + k;
+function allTx() {
+  const m = new Map();
+  [...BASE, ...S.extra].forEach(t => m.set(t.id, Object.assign({}, t)));
+  syncAccounts([...m.values()]);
+  for (const [id, t] of m) {
+    const mine = S.accounts[t.acc] ? S.accounts[t.acc].type : 'courant';
+    if (mine === 'off') { m.delete(id); continue; }
+    const other = t.cpi && S.accounts[t.cpi] && S.accounts[t.cpi].type !== 'off' ? S.accounts[t.cpi].type : null;
+    if (other) t.own = true;
+    if (t.own) t.c = mine === 'courant' && other !== 'courant' ? 'epargne' : 'interne';
+    else if (mine === 'epargne') { t.sav = true; if (t.int) t.c = 'interets'; }
+  }
+  const list = [...m.values()].sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.n - b.n);
+  list.forEach(t => {
+    if (!t.k) t.k = t.m;
+    if (!t.own && S.rules[t.k]) t.c = S.rules[t.k];
+    t.pers = t.cp && !S.notP[t.cp] ? (S.pname[t.cp] || t.cp) : null;
+    const grp = groupOf(t.pers); if (grp && grp.c && !t.own && (grp.c !== 'revenus' || t.a > 0)) t.c = grp.c;
+    const o = S.ov[t.id] || {};
+    if (o.c) t.c = o.c;
+    if ('x' in o && !o.f) o.f = o.x ? 'x' : 'n';
+    t.f = t.c === 'epargne' || t.a > 0 ? 'n' : txType(t); t.x = t.f === 'x';
+    t.mk = (t.v || t.d).slice(0, 7);
+  });
+  const byId = new Map(list.map(t => [t.id, t]));
+  list.forEach(t => { const e = S.links[t.id] && byId.get(S.links[t.id]); if (!e || t.a <= 0) { if (S.links[t.id] && !e) delete S.links[t.id]; return; } t.c = e.c; t.f = e.f; t.x = e.x; t.linkTo = e.id; });
+  return list;
+}
+
+let TX, ST, HAB = [];
+function stats() {
+  const d0 = TX[0].d, d1 = TX[TX.length - 1].d;
+  const days = (dt(d1) - dt(d0)) / 864e5 + 1, mf = days / 30.44;
+  const avg = {}, avgAll = {}, months = {}, nw = { need: 0, want: 0 };
+  TX.forEach(t => {
+    const mo = months[t.mk] || (months[t.mk] = { fix: 0, var: 0, x: 0, inc: 0, sin: 0, sout: 0, np: 0, int: 0 });
+    if (t.c === 'interne') return;
+    if (t.c === 'interets') { mo.int += t.a; return; }
+    if (t.sav) { if (t.a < 0) { mo.sout -= t.a; mo.np++; } else mo.sin += t.a; }
+    if (t.c === 'epargne') { if (t.a > 0) { mo.sout += t.a; mo.np++; } else mo.sin -= t.a; return; }
+    const kind = CN[t.c] ? CN[t.c].kind : 'var';
+    if (t.a > 0 && !(CN[t.c] && (kind === 'fix' || kind === 'var'))) { mo.inc += t.a; return; }
+    if (t.f === 'y') { mo.x -= t.a; avg[t.c] = (avg[t.c] || 0) - t.a / 12; avgAll[t.c] = (avgAll[t.c] || 0) - t.a / 12; nw[nature(t) ? 'need' : 'want'] -= t.a / 12; return; }
+    avgAll[t.c] = (avgAll[t.c] || 0) - t.a / mf;
+    if (t.x) mo.x -= t.a; else { mo[kind === 'fix' ? 'fix' : 'var'] -= t.a; avg[t.c] = (avg[t.c] || 0) - t.a / mf; nw[nature(t) ? 'need' : 'want'] -= t.a / mf; }
+  });
+  const sal = TX.filter(t => t.c === 'revenus');
+  const pulls = TX.filter(t => (t.c === 'epargne' && t.a > 0) || (t.sav && !t.own && t.a < 0 && t.c !== 'interets')), pushes = TX.filter(t => t.c === 'epargne' && t.a < 0);
+  const xs = TX.filter(t => t.x && t.a < 0 && t.c !== 'epargne');
+  const incReal = TX.filter(t => t.c === 'revenus' && t.a > 0).reduce((s, t) => s + t.a, 0) / mf;
+  const savNet = Object.values(months).reduce((s, m) => s + m.sin - m.sout + m.int, 0) / mf;
+  const provAuto = xs.reduce((s, t) => s - t.a, 0) / 12;
+  return { d0, d1, days, mf, avg, avgAll, months, nw, incReal, savNet, provAuto, lastSal: sal.length ? sal[sal.length - 1].a : 0, pulls, pushes, xs };
+}
+function ensureDefaults() {
+  if (!S.income) { const inc = TX.filter(t => t.c === 'revenus' && t.a > 0), mths = new Set(inc.map(t => t.mk)).size; S.income = Math.round(mths ? inc.reduce((s, t) => s + t.a, 0) / mths : 2000); }
+  if (!S.budgets) { S.budgets = {}; SPEND.forEach(c => S.budgets[c.id] = Math.round((ST.avg[c.id] || 0) / 5) * 5); }
+  if (!S.goals) {
+    const run = SPEND.reduce((s, c) => s + (ST.avg[c.id] || 0), 0), y = new Date().getFullYear() + 1;
+    S.goals = [{ id: 'g1', n: 'Fonds de sécurité (3 mois de dépenses)', t: Math.round(run * 3 / 100) * 100, d: y + '-06-30', h: 0, sample: true }, { id: 'g2', n: 'Projet ou voyage', t: 1500, d: y + '-09-30', h: 0, sample: true }];
+  }
+}
+function totals() {
+  const run = SPEND.reduce((s, c) => s + (ST.avg[c.id] || 0), 0);
+  const bud = SPEND.reduce((s, c) => s + (+S.budgets[c.id] || 0), 0);
+  const xm = ST.xs.reduce((s, t) => s - t.a, 0) / ST.mf;
+  const prov = S.prov != null ? +S.prov : Math.round(ST.provAuto / 5) * 5;
+  return { run, bud, xm, prov, capNow: S.income - run - prov, capBud: S.income - bud - prov, target: S.income * S.rate / 100, real: ST.savNet };
+}
+const catAvg = () => S.incX ? ST.avgAll : ST.avg;
+
+/* ---------- onglets ---------- */
+const TABS = ['vue','epargne','categories','habitudes','personnes','monde','objectifs','transactions','analyse'];
+function route() {
+  const h = location.hash.slice(1), tab = TABS.includes(h) ? h : 'vue';
+  document.querySelectorAll('[data-tab]').forEach(s => s.hidden = s.dataset.tab !== tab);
+  document.querySelectorAll('.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + tab) { a.setAttribute('aria-current', 'page'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else a.removeAttribute('aria-current'); });
+  requestAnimationFrame(() => { drawMonths(); drawSav(); drawProj(); });
+}
+addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
+
+/* ---------- vue d'ensemble ---------- */
+function renderHead() {
+  const T = totals();
+  const mo = (Math.round(ST.mf * 10) / 10).toLocaleString('fr-BE');
+  $('#period').innerHTML = `Relevés du ${fmtD(ST.d0)} au ${fmtD(ST.d1)} ${ST.d1.slice(0, 4)} · ${TX.length} opérations · ${Object.values(S.accounts).filter(a => a.type !== 'off' && !a.auto).length || 1} compte(s) importé(s) · ${mo} mois de données` + (ST.mf < 3 ? ' · <b class="bad">fiabilité faible : importe au moins 3 mois</b>' : '');
+  const gap = T.capNow - T.real;
+  $('#finding').textContent = gap > 50 ? `Tu pourrais mettre ${eur(T.capNow)} de côté par mois, mais ton épargne ${T.real < 0 ? 'a baissé de ' + eur(-T.real) : 'n\'a augmenté que de ' + eur(T.real)} par mois` : `Ton épargne progresse de ${eur(T.real)} par mois, comme prévu`;
+  $('#sub').textContent = `Le calcul théorique : ${eur(S.income)} qui rentrent, moins ${eur(T.run)} de dépenses courantes, moins ${eur(T.prov)} de réserve pour les dépenses exceptionnelles et annuelles. La réalité : ce qui est vraiment parti vers ton épargne, moins ce que tu y as repris.`;
+  $('#kpis').innerHTML = [[eur(S.income), 'Revenu net mensuel', ''], [eur(T.run), 'Dépenses courantes / mois', ''], [eur(T.capNow), 'Épargne possible (théorie)', ''], [(T.real < 0 ? '−' : '+') + eur(Math.abs(T.real)), 'Épargne réelle / mois', T.real >= T.target ? 'good' : 'bad']].map(([b, s, c]) => `<div class="kpi"><b class="${c}">${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  const A = ST.avg;
+  const top = SPEND.filter(c => c.id !== 'logement').map(c => [c, A[c.id] || 0]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const aboMap = {}; TX.filter(t => t.c === 'abos' && t.a < 0).forEach(t => aboMap[t.k] = (aboMap[t.k] || 0) - t.a / ST.mf);
+  const bigAbo = Object.entries(aboMap).sort((a, b) => b[1] - a[1])[0];
+  const pullSum = ST.pulls.reduce((s, t) => s + t.a, 0);
+  $('#insights').innerHTML = [
+    `<b>Après le loyer</b>, les plus gros postes sont ${top.map(([c, v]) => `${esc(c.n.toLowerCase())} (${eur(v)})`).join(', ')} par mois.`,
+    `<b class="bad">${ST.pulls.length} retraits de l'épargne</b> pour ${eur(pullSum)} : détail dans l'onglet <a href="#epargne">Épargne</a>.`,
+    bigAbo ? `<b>Abonnements : ${eur(A.abos || 0)} par mois</b>, dont ${esc(bigAbo[0])} à ${eur(bigAbo[1])}.` : '',
+    `<b>Repas au travail et transport</b> : ${eur((A.midi || 0) + (A.transport || 0))} par mois, en petits montants presque quotidiens.`
+  ].filter(Boolean).map(p => `<p>${p}</p>`).join('');
+}
+const svgM = $('#chMonths');
+function drawMonths() {
+  if (!ST || svgM.closest('[hidden]')) return;
+  const W = svgM.clientWidth, H = svgM.clientHeight, narrow = W < 520, keys = Object.keys(ST.months).sort();
+  const pad = { l: narrow ? 8 : 52, r: 12, t: 16, b: 46 };
+  const mx0 = Math.max(S.income, ...keys.map(k => { const m = ST.months[k]; return m.fix + m.var + m.x; })) * 1.1, stp = niceStep(mx0, 4), mx = Math.ceil(mx0 / stp) * stp;
+  const y = v => H - pad.b - v / mx * (H - pad.t - pad.b), step = (W - pad.l - pad.r) / keys.length, bw = Math.min(110, step * 0.55);
+  let g = '';
+  if (!narrow) for (let v = 0; v <= mx + 1e-6; v += stp) g += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pad.l - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mut)">${kfmt(v)}</text>`;
+  const first = keys[0], last = keys[keys.length - 1];
+  keys.forEach((k, i) => {
+    const m = ST.months[k], x = pad.l + step * i + (step - bw) / 2; let base = 0;
+    [['fix', 'var(--pr)', 'fixes'], ['var', 'var(--pr2)', 'courantes'], ['x', 'var(--cr)', 'ponctuelles ou annuelles']].forEach(([f, col, lab]) => { const v = m[f]; if (v <= 0) return; g += `<rect x="${x}" y="${y(base + v)}" width="${bw}" height="${y(base) - y(base + v)}" fill="${col}"><title>${monthName(k)} · ${lab} : ${eur(v)}</title></rect>`; base += v; });
+    const partial = (k === first && +ST.d0.slice(8) > 3) || (k === last && +ST.d1.slice(8) < 26);
+    g += `<text x="${x + bw / 2}" y="${y(base) - 6}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${eur(base)}</text><text x="${x + bw / 2}" y="${H - pad.b + 20}" text-anchor="middle" font-size="13" fill="var(--ink)">${monthName(k)}</text>`;
+    if (partial) g += `<text x="${x + bw / 2}" y="${H - pad.b + 37}" text-anchor="middle" font-size="12" fill="var(--mut)">partiel</text>`;
+  });
+  g += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(S.income)}" y2="${y(S.income)}" stroke="var(--ok)" stroke-width="2" stroke-dasharray="6 5"/><text x="${W - pad.r}" y="${y(S.income) - 7}" text-anchor="end" font-size="12.5" fill="var(--ok)" ${HALO}>revenu ${eur(S.income)}</text>`;
+  svgM.innerHTML = g;
+}
+const roM = new ResizeObserver(drawMonths); roM.observe(svgM);
+
+/* ---------- épargne ---------- */
+function renderSav() {
+  const keys = Object.keys(ST.months).sort();
+  const tin = keys.reduce((s, k) => s + ST.months[k].sin, 0), tout = keys.reduce((s, k) => s + ST.months[k].sout, 0), net = tin - tout + keys.reduce((s, k) => s + ST.months[k].int, 0);
+  $('#savTitle').textContent = net >= 0 ? `Ton épargne a gagné ${eur(net)} sur la période` : `Ton épargne a fondu de ${eur(-net)} sur la période`;
+  const bad = keys.filter(k => ST.months[k].sout > ST.months[k].sin).length;
+  $('#savKpis').innerHTML = [[eur(tin), 'Versé vers l\'épargne', 'good'], [eur(tout), 'Retiré de l\'épargne', 'bad'], [String(ST.pulls.length), 'Retraits (mauvais points)', ST.pulls.length ? 'bad' : 'good'], [`${keys.length - bad} / ${keys.length}`, 'Mois où l\'épargne a progressé', bad ? 'bad' : 'good']].map(([b, s, c]) => `<div class="kpi"><b class="${c}">${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  const sa = Object.entries(S.accounts).filter(([k, a]) => a.type === 'epargne'), lastSt = k => allSt().filter(s => s.acc === k).sort((a, b) => a.d1 < b.d1 ? 1 : -1)[0];
+  const intTot = keys.reduce((s, k) => s + ST.months[k].int, 0);
+  $('#savAccts').innerHTML = sa.length ? '<h3 style="margin-top:4px">Tes comptes épargne</h3>' + sa.map(([k, a]) => { const st = lastSt(k); return `<div class="row2"><span>${esc(accName(k))}</span><b class="num">${st ? eur(st.b1, 2) + ` <span class="sm mut" style="font-weight:400">au ${fmtD(st.d1)}</span>` : '<span class="sm mut" style="font-weight:400">solde inconnu : importe un relevé de ce compte</span>'}</b></div>`; }).join('') + (intTot ? `<div class="row2"><span>Intérêts et primes reçus</span><b class="num good">+${eur(intTot, 2)}</b></div>` : '') : '';
+  $('#tSav tbody').innerHTML = keys.map(k => { const m = ST.months[k], n = m.sin - m.sout + m.int; return `<tr><td>${monthName(k)}</td><td class="num good">${eur(m.sin)}</td><td class="num bad">${m.sout ? '−' + eur(m.sout) : eur(0)}</td><td class="num">${m.np}</td><td class="num ${n >= 0 ? 'good' : 'bad'}"><b>${n >= 0 ? '+' : '−'}${eur(Math.abs(n))}</b></td><td>${n >= 0 ? (m.np ? 'Positif, malgré des retraits' : 'Parfait') : m.sin ? 'Négatif : plus retiré que versé' : 'Négatif : rien versé'}</td></tr>`; }).join('');
+  $('#tPull tbody').innerHTML = ST.pulls.slice().reverse().map(p => {
+    const used = TX.filter(t => t.d === p.d && t.a < 0 && t.c !== 'epargne').sort((a, b) => a.a - b.a).slice(0, 3).map(t => `${esc(t.k)} (${eur(-t.a, 2)})`).join(', ');
+    return `<tr><td style="white-space:nowrap">${fmtD(p.d)}</td><td>${esc(p.sav ? 'Payé depuis l\'épargne : ' + p.k : p.memo || '—')}</td><td class="num bad">−${eur(Math.abs(p.a), 2)}</td><td class="sm">${used || '<span class="mut">—</span>'}</td></tr>`;
+  }).join('');
+}
+const svgS = $('#chSav');
+function drawSav() {
+  if (!ST || svgS.closest('[hidden]')) return;
+  const W = svgS.clientWidth, H = svgS.clientHeight, narrow = W < 520, keys = Object.keys(ST.months).sort();
+  const pad = { l: narrow ? 8 : 56, r: 12, t: 22, b: 30 };
+  const mx0 = Math.max(1, ...keys.map(k => Math.max(ST.months[k].sin, ST.months[k].sout))) * 1.2, stp = niceStep(mx0, 2), mx = Math.ceil(mx0 / stp) * stp;
+  const mid = pad.t + (H - pad.t - pad.b) / 2, sc = (H - pad.t - pad.b) / 2 / mx, step = (W - pad.l - pad.r) / keys.length, bw = Math.min(90, step * 0.42);
+  let g = '';
+  if (!narrow) for (let v = -mx; v <= mx + 1e-6; v += stp) if (Math.abs(v) > 1e-6) g += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${mid - v * sc}" y2="${mid - v * sc}" stroke="var(--line)"/><text x="${pad.l - 8}" y="${mid - v * sc + 4}" text-anchor="end" font-size="12" fill="var(--mut)">${v > 0 ? '+' : '−'}${kfmt(Math.abs(v))}</text>`;
+  g += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${mid}" y2="${mid}" stroke="var(--ink)"/>`;
+  keys.forEach((k, i) => {
+    const m = ST.months[k], x = pad.l + step * i + (step - bw) / 2 - (narrow ? 14 : 20), n = m.sin - m.sout;
+    if (m.sin) g += `<rect x="${x}" y="${mid - m.sin * sc}" width="${bw}" height="${m.sin * sc}" fill="var(--ok)"><title>Versé : ${eur(m.sin)}</title></rect><text x="${x + bw / 2}" y="${mid - m.sin * sc - 6}" text-anchor="middle" font-size="12.5" fill="var(--ok)">+${eur(m.sin)}</text>`;
+    if (m.sout) g += `<rect x="${x}" y="${mid}" width="${bw}" height="${m.sout * sc}" fill="var(--cr)"><title>Retiré : ${eur(m.sout)}</title></rect><text x="${x + bw / 2}" y="${mid + m.sout * sc + 15}" text-anchor="middle" font-size="12.5" fill="var(--cr)">−${eur(m.sout)}</text>`;
+    const cy = mid - n * sc;
+    g += `<circle cx="${x + bw + 12}" cy="${cy}" r="5" fill="var(--ink)"><title>Net : ${eur(n)}</title></circle>${narrow ? '' : `<text x="${x + bw + 21}" y="${cy + 4}" font-size="12.5" font-weight="600" fill="var(--ink)" ${HALO}>net ${n >= 0 ? '+' : '−'}${eur(Math.abs(n))}</text>`}`;
+    g += `<text x="${x + bw / 2 + 10}" y="${H - 8}" text-anchor="middle" font-size="13" fill="var(--ink)">${monthName(k)}</text>`;
+  });
+  svgS.innerHTML = g;
+}
+const roS = new ResizeObserver(drawSav); roS.observe(svgS);
+
+/* ---------- catégories ---------- */
+function donut(slices, center, sub) {
+  const tot = slices.reduce((s, x) => s + Math.max(0, x.v), 0) || 1; let a = -Math.PI / 2, g = '';
+  const p = (r, t) => (100 + r * Math.cos(t)).toFixed(2) + ' ' + (100 + r * Math.sin(t)).toFixed(2);
+  slices.forEach(s => {
+    if (s.v <= 0) return; const da = Math.min(s.v / tot * Math.PI * 2, Math.PI * 2 - 1e-4), a2 = a + da, L = da > Math.PI ? 1 : 0;
+    g += `<path d="M${p(96, a)} A96 96 0 ${L} 1 ${p(96, a2)} L${p(58, a2)} A58 58 0 ${L} 0 ${p(58, a)}Z" fill="${s.col}" stroke="var(--bg)" stroke-width="1.5"><title>${esc(s.n)} : ${pct(s.v / tot * 100)}</title></path>`;
+    a = a2;
+  });
+  return g + `<text x="100" y="${sub ? 102 : 106}" text-anchor="middle" font-size="${sub ? 21 : 19}" font-weight="600" fill="var(--ink)">${esc(center)}</text>` + (sub ? `<text x="100" y="122" text-anchor="middle" font-size="12" fill="var(--mut)">${esc(sub)}</text>` : '');
+}
+const MODELS = [
+  { n: '50 / 30 / 20', d: 'La règle classique : moitié besoins, un tiers plaisir, un cinquième épargne.', s: [50, 30, 20] },
+  { n: 'Épargne d\'abord', d: 'Pour constituer vite un coussin : on épargne avant de dépenser.', s: [50, 20, 30] },
+  { n: 'Ambitieux', d: 'Pour accélérer tes objectifs : les envies réduites à l\'essentiel.', s: [45, 15, 40] },
+  { n: 'Proche du ménage belge', d: 'Estimation à partir de Statbel 2024 (dépenses) et d\'un taux d\'épargne d\'environ 10 % : un repère, pas un objectif.', s: [55, 35, 10] },
+];
+function renderCat() {
+  const A = catAvg(), tot = SPEND.reduce((s, c) => s + (A[c.id] || 0), 0);
+  const rows = SPEND.map(c => ({ c, v: A[c.id] || 0 })).filter(r => r.v > 0.5).sort((a, b) => b.v - a.v);
+  $('#catTitle').textContent = `${rows[0].c.n} : ${pct(rows[0].v / tot * 100)} de tes dépenses`;
+  $('#catLead').textContent = `${eur(tot)} par mois en moyenne, ${S.incX ? 'dépenses ponctuelles comprises' : 'hors dépenses ponctuelles (réglable dans Paramètres)'}.`;
+  $('#dReal').innerHTML = donut(rows.map(r => ({ n: r.c.n, v: r.v, col: COL[r.c.id] })), eur(tot), 'par mois');
+  $('#tCat tbody').innerHTML = rows.map(r => `<tr><td><i style="display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:8px;background:${COL[r.c.id]}"></i>${esc(r.c.n)}</td><td class="num">${eur(r.v)}</td><td class="num">${pct(r.v / tot * 100)}</td></tr>`).join('');
+  const prov = totals().prov, I = S.income, need = (S.incX ? SPEND.reduce((s, c) => s + (isNeed(c.id) ? A[c.id] || 0 : 0), 0) : ST.nw.need) + (S.incX ? 0 : prov), want = tot - need + (S.incX ? 0 : prov), sav = I - tot - (S.incX ? 0 : prov), R = [need, want, sav];
+  const real = [need / I * 100, want / I * 100, Math.max(0, sav) / I * 100];
+  const card = (m, s, isReal) => {
+    const sl = [{ n: 'Besoins', v: s[0], col: 'var(--pr)' }, { n: 'Envies', v: s[1], col: 'var(--pr2)' }, { n: 'Épargne', v: s[2], col: 'var(--ok)' }];
+    return `<div class="prop${isReal ? ' real' : ''}"><b>${esc(m.n)}</b><span class="sm mut">${esc(m.d)}</span><div class="donut"><svg viewBox="0 0 200 200" role="img" aria-label="${esc(m.n)}">${donut(sl, s.map(v => Math.round(v)).join(' / '))}</svg></div>` +
+      sl.map((x, i) => { const v = I * x.v / 100, d = v - R[i], good = i === 2 ? d >= 0 : d <= 0; return `<div class="prow"><span>${x.n}</span><span class="num">${eur(v)}${isReal ? '' : ` <span class="sm ${Math.abs(d) < 5 ? 'mut' : good ? 'good' : 'bad'}">(${d >= 0 ? '+' : '−'}${eur(Math.abs(d))})</span>`}</span></div>`; }).join('') +
+      (isReal ? `<span class="sm mut">En théorie. Dans la réalité, ton épargne bouge de ${(ST.savNet < 0 ? '−' : '+') + eur(Math.abs(ST.savNet))} par mois.</span>` : s[2] <= real[2] + 0.5 ? '<span class="sm good">Tu épargnes déjà plus que ce modèle.</span>' : `<button data-apply="${s.join(',')}">Appliquer à mes budgets</button>`) + '</div>';
+  };
+  $('#props').innerHTML = card({ n: 'Ta réalité', d: 'Moyenne de tes relevés, rapportée à ton revenu.' }, real, true) + MODELS.map(m => card(m, m.s, false)).join('');
+}
+$('#props').addEventListener('click', e => {
+  const b = e.target.closest('[data-apply]'); if (!b) return;
+  const [n, w] = b.dataset.apply.split(',').map(Number), A = ST.avg, I = S.income, rent = A.logement || 0;
+  [[true, n], [false, w]].forEach(([nd, share]) => {
+    const ids = SPEND.filter(c => isNeed(c.id) === nd && c.id !== 'logement').map(c => c.id);
+    const target = I * share / 100 - (nd && isNeed('logement') ? rent : 0) - (!nd && !isNeed('logement') ? rent : 0), cur = ids.reduce((s, id) => s + (A[id] || 0), 0) || 1;
+    ids.forEach(id => S.budgets[id] = Math.max(0, Math.round((A[id] || 0) * Math.max(0, target) / cur / 5) * 5));
+  });
+  S.budgets.logement = Math.round(rent / 5) * 5;
+  save(); renderBud(); renderGoals(); renderAnalyse(); $('#propMsg').innerHTML = 'Budgets ajustés : voir <a href="#objectifs">Budgets & objectifs</a>.';
+});
+
+/* ---------- habitudes ---------- */
+function renderHab() {
+  const P = TX.filter(t => t.a < 0 && !t.own && t.c !== 'logement');
+  const groups = {}; P.forEach(t => (groups[t.k] = groups[t.k] || []).push(t));
+  const wk = d => { const x = dt(d); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return ymd(x); };
+  const hab = Object.entries(groups).map(([k, l]) => {
+    const weeks = new Set(l.map(t => wk(t.td || t.d))).size; if (l.length < 3 || weeks < 2) return null;
+    const hrs = l.filter(t => t.h).map(t => +t.h.slice(0, 2) * 60 + +t.h.slice(3)).sort((a, b) => a - b);
+    const med = hrs.length >= 2 ? hrs[Math.floor(hrs.length / 2)] : null;
+    const dc = Array(7).fill(0); l.forEach(t => dc[(dt(t.td || t.d).getDay() + 6) % 7]++);
+    const topD = dc.map((n, i) => [n, i]).filter(x => x[0] >= Math.max(2, l.length * 0.25)).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => JOURS[x[1]]);
+    const sum = l.reduce((s, t) => s - t.a, 0), locs = {}; l.forEach(t => t.loc && (locs[t.loc] = (locs[t.loc] || 0) + 1));
+    const loc = Object.entries(locs).sort((a, b) => b[1] - a[1])[0];
+    return { k, n: l.length, perMonth: l.length / ST.mf, avg: sum / l.length, month: sum / ST.mf, med, topD, loc: loc && loc[0], c: l[0].c };
+  }).filter(Boolean).sort((a, b) => b.month - a.month);
+  const hm = h => String(Math.floor(h / 60)).padStart(2, '0') + 'h' + String(Math.floor(h % 60 / 5) * 5).padStart(2, '0');
+  const sm = P.filter(t => -t.a < 6), smSum = sm.reduce((s, t) => s - t.a, 0);
+  $('#small').innerHTML = sm.length ? `<b>Les petits achats comptent :</b> ${sm.length} paiements de moins de 6 €, soit <b>${eur(smSum / ST.mf)} par mois</b> et environ ${eur(smSum / ST.mf * 12)} par an. Un par un, ils passent inaperçus.` : '';
+  $('#habTitle').textContent = `${hab.length} habitudes te coûtent ${eur(hab.reduce((s, h) => s + h.month, 0))} par mois`;
+  $('#habits').innerHTML = hab.map(h => `<div class="habit"><b>${esc(h.k)}</b> <span class="sm mut">· ${esc(CN[h.c] ? CN[h.c].n : '')}</span><br>
+    ${(Math.round(h.perMonth * 10) / 10).toLocaleString('fr-BE')} fois par mois, ${eur(h.avg, 2)} en moyenne${h.med != null ? `, vers <b>${hm(h.med)}</b>` : ''}${h.topD.length ? `, surtout le ${h.topD.join(', ')}` : ''}${h.loc ? ` · ${esc(h.loc)}` : ''}.<br>
+    <span class="num">≈ <b>${eur(h.month)}</b> / mois · ${eur(h.month * 12)} / an</span></div>`).join('') || '<p class="mut">Pas encore assez de données.</p>';
+  const slots = [[0, 9, 'avant 9h'], [9, 12, '9h–12h'], [12, 14, '12h–14h'], [14, 18, '14h–18h'], [18, 21, '18h–21h'], [21, 24, 'après 21h']];
+  const cell = slots.map(() => Array(7).fill(null).map(() => ({ n: 0, v: 0 })));
+  P.filter(t => t.h && t.td).forEach(t => { const h = +t.h.slice(0, 2), si = slots.findIndex(s => h >= s[0] && h < s[1]), d = (dt(t.td).getDay() + 6) % 7; cell[si][d].n++; cell[si][d].v -= t.a; });
+  const mxv = Math.max(1, ...cell.flat().map(c => Math.sqrt(c.v)));
+  $('#heat').innerHTML = '<div></div>' + JOURS.map(j => `<div class="h" style="justify-content:center">${j}</div>`).join('') + slots.map((s, i) => `<div class="h">${s[2]}</div>` + cell[i].map((c, d) => { const a = Math.sqrt(c.v) / mxv; return `<div title="${JOURS[d]} ${s[2]} : ${c.n} achats, ${eur(c.v, 2)}" style="background:color-mix(in srgb,var(--pr) ${Math.round(a * 88 + (c.n ? 8 : 0))}%,var(--soft));color:${a > .5 ? '#fff' : 'var(--ink)'}">${c.n || ''}</div>`; }).join('')).join('');
+  const pl = {}; P.forEach(t => { const l = t.loc || 'Virements et autres'; pl[l] = pl[l] || { n: 0, v: 0 }; pl[l].n++; pl[l].v -= t.a; });
+  const pr = Object.entries(pl).sort((a, b) => b[1].v - a[1].v).slice(0, 10), pm = pr[0] ? pr[0][1].v : 1;
+  $('#places').innerHTML = pr.map(([l, o]) => `<div class="hbar"><span>${esc(l)} <span class="mut sm">· ${o.n}</span></span><span class="b"><i style="width:${o.v / pm * 100}%"></i></span><span class="num">${eur(o.v / ST.mf)}/m</span></div>`).join('');
+  return hab;
+}
+
+/* ---------- le monde ---------- */
+const BENCH = [
+  { n: 'Logement', ids: ['logement'], be: 30.6, bxl: 34.6, q: 'faible', why: 'La moyenne couvre tous les ménages, propriétaires compris, avec l\'énergie et l\'entretien.' },
+  { n: 'Alimentation à domicile', ids: ['courses'], be: 14.0, bxl: 13.9, q: 'bonne', why: 'Même poste des deux côtés : les courses.' },
+  { n: 'Transport', ids: ['transport', 'velo'], be: 11.7, q: 'moyenne', why: 'La moyenne belge est tirée vers le haut par l\'achat de voitures, qui pèse lourd l\'année où il a lieu.' },
+  { n: 'Restaurants et cafés', ids: ['sorties', 'midi'], be: 7.3, bxl: 7.5, q: 'bonne', why: 'Restaurants, cafés et cantine des deux côtés.' },
+  { n: 'Loisirs et culture', ids: ['loisirs'], be: 7.9, q: 'moyenne', why: 'La moyenne inclut les voyages organisés, absents de tes relevés.' },
+  { n: 'Vêtements et chaussures', ids: ['shopping'], be: 3.7, bxl: 3.1, q: 'moyenne', why: 'Ta catégorie Shopping contient aussi d\'autres achats (Vinted…).' },
+  { n: 'Santé et soins', ids: ['sante'], bxl: 5.0, q: 'faible', why: 'Seul le chiffre bruxellois est publié, et tes remboursements de mutuelle ne passent peut-être pas par ce compte.' },
+  { n: 'Communications', ids: ['abos'], bxl: 2.9, q: 'faible', why: 'Seul le chiffre bruxellois est publié, et ta catégorie Abonnements contient aussi des logiciels.' },
+];
+const QL = { bonne: 'Comparaison fiable', moyenne: 'Comparaison approximative', faible: 'Comparaison fragile' };
+function renderWorld() {
+  const A = {}; SPEND.forEach(c => A[c.id] = ST.avg[c.id] || 0);
+  TX.filter(t => t.f === 'x' && t.a < 0 && A[t.c] != null).forEach(t => A[t.c] -= t.a / 12);
+  const excl = ['admin', 'amis'], cons = SPEND.filter(c => !excl.includes(c.id)).reduce((s, c) => s + A[c.id], 0) || 1;
+  const T = totals(), rate = T.real / S.income * 100, pf = v => pct(v);
+  const rows = BENCH.map(b => { const me = b.ids.reduce((s, id) => s + (A[id] || 0), 0) / cons * 100, ref = b.be != null ? b.be : b.bxl; return Object.assign({ me, ref, refN: b.be != null ? 'Belgique' : 'Bruxelles', d: me - ref }, b); });
+  const sc = Math.max(40, ...rows.map(r => Math.max(r.me, r.be || 0, r.bxl || 0))) * 1.05, L = v => (v / sc * 100).toFixed(2) + '%';
+  const best = rows.filter(r => r.q !== 'faible').sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0];
+  $('#worldTitle').textContent = best && Math.abs(best.d) >= 1.5 ? `${best.n} : ${pf(best.me)} de ta consommation, contre ${pf(best.ref)} en moyenne (${best.refN})` : 'Ta consommation ressemble à celle des ménages belges';
+  $('#worldLead').textContent = `Part de chaque poste dans ta consommation (${eur(cons)} par mois, exceptionnelles lissées), hors impôts, épargne et virements entre amis, dont on ne sait pas à quoi ils ont servi. Les moyennes sont des parts du budget des ménages, toutes tailles confondues.`;
+  $('#worldBars').innerHTML = `<div class="axis"><span></span><div><span>0 %</span><span>${Math.round(sc / 2)} %</span><span>${Math.round(sc)} %</span></div><span></span></div>` + rows.map(r => `<div class="drow">
+      <div class="lab2"><b>${esc(r.n)}</b><span class="q ${r.q}" title="${esc(r.why)}">${QL[r.q]}</span></div>
+      <div class="track" role="img" aria-label="${esc(r.n)} : toi ${pf(r.me)}${r.be != null ? ', Belgique ' + pf(r.be) : ''}${r.bxl != null ? ', Bruxelles ' + pf(r.bxl) : ''}">${r.be != null ? `<i class="mk be" style="left:${L(r.be)}"></i>` : ''}${r.bxl != null ? `<i class="mk bx" style="left:${L(r.bxl)}"></i>` : ''}<i class="mk me" style="left:${L(r.me)}"></i></div>
+      <div class="vals"><span class="nw">Toi <b>${pf(r.me)}</b></span>${r.be != null ? ' · <span class="nw">BE ' + pf(r.be) + '</span>' : ''}${r.bxl != null ? ' · <span class="nw">BXL ' + pf(r.bxl) + '</span>' : ''}<br><span class="d ${Math.abs(r.d) < 1.5 ? 'mut' : r.d > 0 ? 'bad' : 'good'}">${Math.abs(r.d) < 1.5 ? 'proche de la moyenne' : (r.d > 0 ? '+' : '−') + (Math.round(Math.abs(r.d) * 10) / 10).toLocaleString('fr-BE') + ' points vs ' + (r.refN === 'Belgique' ? 'BE' : 'BXL')}</span></div>
+      <p class="sm mut" style="grid-column:1/-1;margin:0">${esc(r.why)}</p></div>`).join('');
+  const room = A.logement || 0;
+  const card = (title, me, meL, ref, refL, q, note) => `<div class="cmp"><b>${esc(title)}</b><div class="two"><div><b style="color:var(--pr)">${esc(me)}</b><span>${esc(meL)}</span></div><div><b>${esc(ref)}</b><span>${esc(refL)}</span></div></div><span class="q ${q}">${QL[q]}</span><span class="sm mut">${esc(note)}</span></div>`;
+  $('#worldKpis').innerHTML =
+    card('Dépenses du mois', eur(cons + A.admin + A.amis), 'toi, tout compris, exceptionnelles lissées', '≈ 2 435 €', 'personne seule en Belgique (29 202 € par an)', 'moyenne', 'Chiffre de 2022 : les dépenses moyennes des ménages ont augmenté d\'environ 10 % entre 2022 et 2024.') +
+    card('Loyer', eur(room), 'toi', '600 €', 'kot moyen en Belgique, charges comprises (2026)', 'moyenne', 'Référence pertinente si tu loues une chambre ou un kot ; pas pour un logement entier.') +
+    card('Taux d\'épargne', pf(rate), 'toi : versé moins repris, sur ton revenu', '10,1 %', 'ménages wallons, taux brut (2024)', 'faible', 'Définitions différentes : le taux brut des comptes nationaux compte aussi, par exemple, les remboursements d\'emprunt. C\'est un ordre de grandeur, et ton chiffre repose sur ' + (Math.round(ST.mf * 10) / 10).toLocaleString('fr-BE') + ' mois.');
+  $('#worldMethod').innerHTML = [
+    'Une seule référence par ligne : la Belgique 2024 quand Statbel la publie, sinon Bruxelles (indiqué). Les deux sont affichées quand elles existent.',
+    'Mêmes règles de calcul des deux côtés : l\'enquête mesure une année complète, donc tes dépenses exceptionnelles sont réparties sur 12 mois au lieu d\'être exclues.',
+    'Le total qui sert de base exclut les impôts (hors consommation chez Statbel) et les virements entre amis (on ne sait pas à quoi ils ont servi). La catégorie Divers est gardée dans le total.',
+    'Les moyennes portent sur des ménages de toutes tailles, propriétaires compris : les proportions sont comparables, les montants beaucoup moins.',
+    'Avec ' + (Math.round(ST.mf * 10) / 10).toLocaleString('fr-BE') + ' mois de relevés, tes parts peuvent bouger fortement d\'un mois à l\'autre. Importe au moins 6 mois pour une comparaison stable.',
+    'Tes dépenses payées en liquide ou par une autre carte n\'apparaissent pas : les postes concernés sont sous-estimés.'
+  ].map(x => `<li>${esc(x)}</li>`).join('');
+  $('#sources').innerHTML = [
+    ['https://statbel.fgov.be/en/themes/households/household-budget-survey-hbs', 'Statbel, Enquête sur le budget des ménages 2024'],
+    ['https://www.mes-finances.be/actu/optimiser-budget-loisirs-belgique/', 'Parts loisirs, horeca et vêtements 2024 (Statbel)'],
+    ['https://propertyweb.be/en/insights/from-health-to-housing-how-belgians-organize-their-budgets/425', 'Alimentation, transport et hausse de 10 % des dépenses 2022-2024 (Statbel)'],
+    ['https://www.brusselstimes.com/belgium/1758731/how-are-belgians-spending-their-money/', 'Transport 11,7 % et achats de voitures (Statbel 2024)'],
+    ['https://bx1.be/categories/societe/a-bruxelles-un-tiers-du-budget-des-menages-part-dans-le-logement/', 'IBSA : structure des dépenses bruxelloises 2024'],
+    ['https://www.iweps.be/wp-content/uploads/2026/06/E018-CONS.EPARGN-062026_Full1.pdf', 'IWEPS : taux d\'épargne brut des ménages wallons 2024'],
+    ['https://www.statista.com/statistics/526954/annual-average-expenditure-per-household-in-belgium-by-type-of-household', 'Dépense d\'une personne seule en 2022 (Statbel via Statista)'],
+    ['https://www.dhnet.be/dernieres-depeches/2026/11/10/un-kot-coute-en-moyenne-600-euros-par-mois-en-belgique-2PS6YBK2UVEEJJTUXOSUYTCJTU/', 'Kotkompas : loyer moyen d\'un kot en 2026']
+  ].map(([u, x]) => `<li><a href="${u}">${esc(x)}</a></li>`).join('');
+}
+
+/* ---------- budgets & objectifs ---------- */
+function renderBud() {
+  const mxv = Math.max(...SPEND.map(c => Math.max(ST.avg[c.id] || 0, +S.budgets[c.id] || 0)), 1);
+  $('#tBud tbody').innerHTML = SPEND.map(c => { const a = ST.avg[c.id] || 0, b = +S.budgets[c.id] || 0;
+    return `<tr><td>${esc(c.n)}</td><td class="num">${eur(a)}</td><td><div class="bar"><i class="${a > b * 1.03 + 1 ? 'over' : ''}" style="width:${a / mxv * 100}%"></i><em style="left:${b / mxv * 100}%"></em></div></td><td class="num"><input class="bud" type="number" step="5" min="0" inputmode="decimal" data-c="${c.id}" value="${b}" aria-label="Budget ${esc(c.n)}"></td></tr>`; }).join('');
+  renderCap();
+}
+function updateBars() {
+  const mxv = Math.max(...SPEND.map(c => Math.max(ST.avg[c.id] || 0, +S.budgets[c.id] || 0)), 1);
+  document.querySelectorAll('#tBud tbody tr').forEach((tr, i) => { const c = SPEND[i], a = ST.avg[c.id] || 0, b = +S.budgets[c.id] || 0, i0 = tr.querySelector('.bar i'); i0.style.width = a / mxv * 100 + '%'; i0.className = a > b * 1.03 + 1 ? 'over' : ''; tr.querySelector('.bar em').style.left = b / mxv * 100 + '%'; });
+}
+function renderCap() {
+  const T = totals(), gap = T.capBud - T.target;
+  $('#cap').textContent = eur(T.capBud); $('#cap').style.color = T.capBud >= T.target ? 'var(--ok)' : T.capBud < 0 ? 'var(--cr)' : 'var(--ink)';
+  $('#capNote').textContent = gap >= 0 ? `Objectif de ${S.rate} % atteint, avec ${eur(gap)} de marge.` : `Il manque ${eur(-gap)} par mois pour atteindre ${S.rate} % (${eur(T.target)}).`;
+  if (document.activeElement !== $('#prov')) $('#prov').value = T.prov;
+  $('#provNote').textContent = `Proposé : ${eur(ST.provAuto)} (tes dépenses exceptionnelles réparties sur 12 mois). Sans réserve, chaque imprévu te fait puiser dans ton épargne.`;
+  $('#capRows').innerHTML = [['Revenu', eur(S.income)], ['Total des budgets', eur(T.bud)], ['Réserve exceptionnelles', eur(T.prov)], ['Dépenses courantes réelles', eur(T.run)], ['Épargne visée', eur(T.target)], ['Épargne réelle constatée', (T.real < 0 ? '−' : '+') + eur(Math.abs(T.real))]].map(([a, b]) => `<div class="row2"><span class="mut">${a}</span><b class="num">${b}</b></div>`).join('');
+}
+$('#tBud').addEventListener('input', e => { const c = e.target.dataset.c; if (!c) return; S.budgets[c] = Math.max(0, +e.target.value || 0); save(); renderCap(); updateBars(); renderGoals(); });
+$('#prov').addEventListener('input', e => { S.prov = e.target.value === '' ? null : Math.max(0, +e.target.value || 0); save(); renderCap(); renderGoals(); renderHead(); });
+$('#budAvg').onclick = () => { SPEND.forEach(c => S.budgets[c.id] = Math.round((ST.avg[c.id] || 0) / 5) * 5); save(); renderBud(); renderGoals(); };
+$('#budCut').onclick = () => { SPEND.forEach(c => { if (c.id !== 'logement') S.budgets[c.id] = Math.round((+S.budgets[c.id] || 0) * 0.9 / 5) * 5; }); save(); renderBud(); renderGoals(); };
+
+function monthsBetween(a, b) { return (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth() + (b.getDate() - a.getDate()) / 30.44; }
+function plan() {
+  const T = totals(), now = new Date(), cap = Math.max(0, T.capBud); let used = 0;
+  return S.goals.map(g => { const rest = Math.max(0, (+g.t || 0) - (+g.h || 0)), left = Math.max(0.5, monthsBetween(now, dt(g.d || ymd(now)))), eta = cap > 0 ? used + rest / cap : Infinity; used = eta;
+    return { g, rest, need: rest / left, eta, when: isFinite(eta) ? new Date(now.getFullYear(), now.getMonth() + Math.ceil(eta), 1) : null, ok: isFinite(eta) && eta <= left + 0.01 }; });
+}
+function renderGoals() {
+  const P = plan(), T = totals(), needAll = P.reduce((s, p) => s + p.need, 0);
+  $('#goalTitle').textContent = needAll <= T.capBud ? `Tes objectifs demandent ${eur(needAll)} par mois : c'est tenable` : `Tes objectifs demandent ${eur(needAll)} par mois, pour ${eur(Math.max(0, T.capBud))} disponibles`;
+  $('#goalSample').textContent = S.goals.some(g => g.sample) ? 'Exemples de départ : remplace les noms, montants et dates par les tiens.' : '';
+  const box = $('#goals'), focused = document.activeElement && box.contains(document.activeElement);
+  if (!focused || box.children.length !== S.goals.length) box.innerHTML = P.map(p => `<div class="goal" data-id="${esc(p.g.id)}"><div class="field"><label>Objectif</label><input data-k="n" value="${esc(p.g.n)}"></div><div class="field"><label>Montant (€)</label><input data-k="t" type="number" step="50" min="0" value="${+p.g.t || 0}"></div><div class="field"><label>Pour le</label><input data-k="d" type="date" value="${esc(p.g.d || '')}"></div><div class="field"><label>Déjà épargné (€)</label><input data-k="h" type="number" step="50" min="0" value="${+p.g.h || 0}"></div><button data-del>Supprimer</button><div class="out"></div></div>`).join('');
+  P.forEach(p => { const el = box.querySelector(`.goal[data-id="${CSS.escape(p.g.id)}"] .out`); if (!el) return; const pc = +p.g.t ? Math.min(100, (+p.g.h || 0) / p.g.t * 100) : 0;
+    el.innerHTML = `<div class="prog"><i style="width:${pc}%"></i></div>` + (p.rest <= 0 ? '<b class="good">Atteint.</b>' : `Il faut <b>${eur(p.need)} / mois</b> d'ici le ${p.g.d ? fmtD(p.g.d) + ' ' + p.g.d.slice(0, 4) : '—'}. ` + (p.when ? `Avec tes budgets, atteint vers <b class="${p.ok ? 'good' : 'bad'}">${MOIS[p.when.getMonth()]} ${p.when.getFullYear()}</b>${p.ok ? ', dans les temps.' : ', après la date visée.'}` : '<b class="bad">Pas atteignable</b> tant que les budgets dépassent le revenu.')); });
+  drawProj();
+}
+$('#goals').addEventListener('input', e => { const b = e.target.closest('.goal'), k = e.target.dataset.k; if (!b || !k) return; const g = S.goals.find(x => x.id === b.dataset.id); g[k] = k === 'n' || k === 'd' ? e.target.value : Math.max(0, +e.target.value || 0); delete g.sample; save(); renderGoals(); });
+$('#goals').addEventListener('click', e => { if (!e.target.matches('[data-del]')) return; const id = e.target.closest('.goal').dataset.id; S.goals = S.goals.filter(g => g.id !== id); save(); $('#goals').innerHTML = ''; renderGoals(); });
+$('#addGoal').onclick = () => { const d = new Date(); S.goals.push({ id: 'g' + Date.now(), n: 'Nouvel objectif', t: 1000, d: (d.getFullYear() + 1) + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-28', h: 0 }); save(); $('#goals').innerHTML = ''; renderGoals(); };
+const svgP = $('#chProj');
+function drawProj() {
+  if (!ST || !S.goals || svgP.closest('[hidden]')) return;
+  const W = svgP.clientWidth, H = svgP.clientHeight, narrow = W < 520, T = totals(), N = 24, start = S.goals.reduce((s, g) => s + (+g.h || 0), 0);
+  const a = [], b = []; for (let i = 0; i <= N; i++) { a.push(start + Math.max(0, T.capBud) * i); b.push(start + T.real * i); }
+  let cum = 0; const marks = S.goals.map(g => (cum += +g.t || 0, { g, v: cum }));
+  const hi = Math.max(a[N], b[N], cum, 1) * 1.08, lo = Math.min(0, b[N]) * 1.08, stp = niceStep(hi - lo, 4), mx = Math.ceil(hi / stp) * stp, mn = Math.floor(lo / stp) * stp;
+  const pad = { l: narrow ? 8 : 60, r: 14, t: 14, b: 30 }, X = i => pad.l + i / N * (W - pad.l - pad.r), Y = v => H - pad.b - (v - mn) / (mx - mn) * (H - pad.t - pad.b);
+  let g = '';
+  if (!narrow) for (let v = mn; v <= mx + 1e-6; v += stp) g += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pad.l - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mut)">${kfmt(v)}</text>`;
+  if (mn < 0) g += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)"/>`;
+  let labs = `<text x="${X(N) - 4}" y="${Y(b[N]) - 9}" text-anchor="end" font-size="12.5" fill="var(--mut)" ${HALO}>au rythme réel : ${eur(b[N])}</text>`;
+  const now = new Date(); for (let i = 0; i <= N; i += narrow ? 6 : 3) { const d = new Date(now.getFullYear(), now.getMonth() + i, 1); g += `<text x="${Math.min(Math.max(X(i), 22), W - 24)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--mut)">${MOIS[d.getMonth()]} ${String(d.getFullYear()).slice(2)}</text>`; }
+  let ly = 1e9; marks.forEach(m => { if (m.v > mx) return; const yy = Math.min(Y(m.v) - 5, ly - 16); ly = yy; g += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(m.v)}" y2="${Y(m.v)}" stroke="var(--ok)" stroke-dasharray="3 4"/>`; labs += `<text x="${pad.l + 6}" y="${yy}" font-size="12.5" fill="var(--ok)" ${HALO}>${esc(m.g.n.length > 34 ? m.g.n.slice(0, 33) + '…' : m.g.n)} · ${eur(m.v)}</text>`; });
+  const path = arr => arr.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('');
+  g += `<path d="${path(b)}" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4"/><path d="${path(a)}" fill="none" stroke="var(--pr)" stroke-width="3"/><text x="${X(N) - 4}" y="${Y(a[N]) - 8}" text-anchor="end" font-size="13" font-weight="600" fill="var(--pr)" ${HALO}>avec tes budgets : ${eur(a[N])}</text>` + labs;
+  svgP.innerHTML = g;
+}
+const roP = new ResizeObserver(drawProj); roP.observe(svgP);
+
+/* ---------- transactions ---------- */
+let limit = 60;
+function renderTx() {
+  const fc = $('#fc'), fm = $('#fm');
+  if (!fc.options.length) fc.innerHTML = '<option value="">Toutes les catégories</option>' + CATS.map(c => `<option value="${c.id}">${esc(c.n)}</option>`).join('');
+  const mk = [...new Set(TX.map(t => t.d.slice(0, 7)))].sort().reverse(), cur = fm.value;
+  fm.innerHTML = '<option value="">Tous les mois</option>' + mk.map(k => `<option value="${k}">${monthName(k)}</option>`).join(''); fm.value = cur;
+  const fa = $('#fa'), ca = fa.value, accs = [...new Set(TX.map(t => t.acc).filter(Boolean))];
+  fa.innerHTML = '<option value="">Tous les comptes</option>' + accs.map(k => `<option value="${esc(k)}">${esc(accName(k))}</option>`).join(''); fa.value = ca; fa.hidden = accs.length < 2;
+  const q = $('#q').value.trim().toLowerCase();
+  const list = TX.filter(t => (!fa.value || t.acc === fa.value) && (!fc.value || t.c === fc.value) && (!fm.value || t.d.startsWith(fm.value)) && (!q || [t.k, t.m, t.memo, t.loc].join(' ').toLowerCase().includes(q))).reverse();
+  $('#txCount').textContent = `${list.length} opérations · solde net ${eur(list.reduce((s, t) => s + t.a, 0), 2)}`;
+  const opts = CATS.map(c => `<option value="${c.id}">${esc(c.n)}</option>`).join('');
+  $('#tTx tbody').innerHTML = list.slice(0, limit).map(t => `<tr data-id="${esc(t.id)}"><td style="white-space:nowrap">${fmtD(t.d)}</td><td>${esc(t.k)}${t.memo ? ` <span class="mut sm">· ${esc(t.memo)}</span>` : ''}${t.loc || t.h ? `<br><span class="mut sm">${esc([t.loc, t.h].filter(Boolean).join(' · '))}</span>` : ''}${Object.keys(S.accounts).filter(k => !S.accounts[k].auto).length > 1 ? `<br><span class="sm mut">${esc(accName(t.acc))}</span>` : ''}${t.linkTo ? `<br><span class="sm good">Remboursement lié à ${esc((TX.find(x => x.id === t.linkTo) || {}).k || '')}</span>` : ''}</td><td>${t.c === 'interne' ? `<span class="sm mut">Entre mes comptes${t.cpi && S.accounts[t.cpi] ? ' (' + esc(accName(t.cpi)) + ')' : ''}</span>` : t.own ? `<span class="sm ${t.a > 0 ? 'bad' : 'good'}">${t.a > 0 ? 'Retrait d\'épargne' : 'Versement épargne'}</span>` : `<select aria-label="Catégorie">${opts.replace(`value="${t.c}"`, `value="${t.c}" selected`)}</select>`}</td><td>${t.a < 0 && !t.own ? `<select data-f aria-label="Type de dépense"><option value="n"${t.f === 'n' ? ' selected' : ''}>Courante</option><option value="x"${t.f === 'x' ? ' selected' : ''}>Ponctuelle</option><option value="y"${t.f === 'y' ? ' selected' : ''}>Annuelle</option></select>` : ''}</td><td class="num ${t.own ? (t.a > 0 ? 'bad' : 'good') : t.a > 0 ? 'good' : ''}">${t.a > 0 ? '+' : ''}${eur(t.a, 2)}</td></tr>`).join('');
+  $('#more').hidden = list.length <= limit;
+}
+$('#q').addEventListener('input', () => { limit = 60; renderTx(); });
+$('#fc').onchange = $('#fm').onchange = $('#fa').onchange = () => { limit = 60; renderTx(); };
+$('#more').onclick = () => { limit += 100; renderTx(); };
+$('#tTx').addEventListener('change', e => {
+  const tr = e.target.closest('tr'); if (!tr) return; const t = TX.find(x => x.id === tr.dataset.id);
+  if (e.target.hasAttribute('data-f')) { (S.ov[t.id] = S.ov[t.id] || {}).f = e.target.value; delete S.ov[t.id].x; }
+  else if (e.target.tagName === 'SELECT') { S.rules[t.k] = e.target.value; TX.filter(x => x.k === t.k).forEach(x => { if (S.ov[x.id]) delete S.ov[x.id].c; }); }
+  save(); render();
+});
+
+/* ---------- analyse personnelle ---------- */
+function buildPrompt() {
+  const T = totals(), A = ST.avg, keys = Object.keys(ST.months).sort(), L = [];
+  L.push('Tu es un conseiller en budget personnel, bienveillant mais franc. Réponds en français et tutoie-moi.');
+  L.push(`Voici le résumé de mes finances (je vis en Belgique). Données issues de ${Math.round(ST.days)} jours de relevés de mon compte courant.`);
+  const accs = Object.values(S.accounts).filter(a => a.type !== 'off'); L.push(`Comptes suivis : ${accs.filter(a => a.type === 'courant').length} compte(s) courant(s), ${accs.filter(a => a.type === 'epargne').length} compte(s) épargne ; les virements entre eux sont exclus des dépenses.`);
+  L.push('', '## Revenus et objectifs', `- Revenu net mensuel : ${Math.round(S.income)} €`, `- Taux d'épargne visé : ${S.rate} %`, `- Épargne réelle constatée : ${Math.round(ST.savNet)} € par mois (théorique : ${Math.round(totals().capNow)} €)`, `- Réserve pour dépenses exceptionnelles : ${Math.round(totals().prov)} € par mois`);
+  S.goals.forEach(g => L.push(`- Objectif « ${g.n} » : ${g.t} € pour le ${g.d}, déjà ${g.h || 0} € de côté`));
+  L.push('', '## Dépenses courantes moyennes par mois (hors ponctuelles)');
+  SPEND.forEach(c => { if ((A[c.id] || 0) > 0.5) L.push(`- ${c.n} : ${Math.round(A[c.id])} € (budget fixé : ${S.budgets[c.id] || 0} €)`); });
+  L.push(`- Total : ${Math.round(T.run)} € par mois`, `- Dépenses ponctuelles en plus : ${Math.round(T.xm)} € par mois en moyenne (${ST.xs.map(t => (CN[t.c] ? CN[t.c].n : t.c) + ' ' + Math.round(-t.a) + ' €').join(', ')})`);
+  const ann = TX.filter(t => t.f === 'y' && t.a < 0); if (ann.length) L.push(`- Dépenses annuelles (comptées pour 1/12 par mois) : ${ann.map(t => t.k + ' ' + Math.round(-t.a) + ' € par an').join(', ')}`);
+  const cuts = Object.entries(S.sw).filter(([k, w]) => w.g && w.g !== 'keep'); if (cuts.length) L.push(`- Mes intentions : ${cuts.map(([k, w]) => (k === '__amis' ? 'virements entre amis' : k.startsWith('__g:') ? 'groupe ' + ((S.groups.find(g => '__g:' + g.id === k) || {}).n || '') : k) + ' → ' + GL[w.g]).join(', ')}`);
+  const PS = peopleStats(); if (S.groups.length) { L.push('', '## Groupes de personnes (virements)'); S.groups.forEach(g => { const m = PS.filter(p => S.pgrp[p.name] === g.id); L.push(`- ${g.n}${g.c && CN[g.c] ? ' (' + CN[g.c].n + ')' : ''} : ${m.length} personnes, envoyé ${Math.round(m.reduce((s, p) => s + p.out, 0))} €, reçu ${Math.round(m.reduce((s, p) => s + p.in, 0))} € sur la période`); }); }
+  const backL = TX.filter(t => t.linkTo).reduce((s, t) => s + t.a, 0); if (backL) L.push(`- Remboursements reçus pour des dépenses que j'ai avancées : ${Math.round(backL)} € au total, déjà déduits des catégories concernées`);
+  L.push('', '## Compte épargne (je considère tout retrait comme un échec)');
+  keys.forEach(k => { const m = ST.months[k]; L.push(`- ${monthName(k)} : versé ${Math.round(m.sin)} €, retiré ${Math.round(m.sout)} € en ${m.np} retraits`); });
+  L.push('', '## Habitudes détectées (commerçants récurrents)');
+  HAB.filter(h => h.c !== 'amis').slice(0, 8).forEach(h => L.push(`- ${h.k} (${CN[h.c] ? CN[h.c].n : ''}) : ${h.perMonth.toFixed(1)} fois par mois, ${h.avg.toFixed(2)} € en moyenne, ${Math.round(h.month)} € par mois`));
+  L.push('', '## Repères', '- Ménages belges 2024 (Statbel, parts des dépenses, ménages de toutes tailles) : logement 30,6 % (Bruxelles 34,6 %), alimentation 14 %, transport 11,7 %, horeca 7,3 %, loisirs 7,9 %. Selon ma situation de logement, ce poste peut ne pas être comparable.');
+  L.push('', '## Ce que j\'attends', '1. Un diagnostic en 3 phrases.', '2. Les 3 à 5 actions les plus rentables, chacune avec le gain mensuel estimé en euros.', '3. Une proposition de budget mensuel par catégorie, sous forme de tableau.', '4. Ton avis sur mes objectifs et une méthode pour arrêter de puiser dans mon épargne.', 'Sois concret. Format Markdown : titres ###, listes à puces, un tableau.');
+  return L.join('\n');
+}
+function md(s) {
+  const inl = x => x.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*]+?)\*/g, '$1<i>$2</i>');
+  let h = '', list = null, tbl = false;
+  const close = () => { if (list) { h += `</${list}>`; list = null; } if (tbl) { h += '</table></div>'; tbl = false; } };
+  esc(s).split('\n').forEach(l => {
+    let m;
+    if (/^\s*\|/.test(l)) { if (list) { h += `</${list}>`; list = null; } if (/^\s*\|[\s:|-]+\|?\s*$/.test(l)) return; if (!tbl) { h += '<div class="scroll"><table>'; tbl = true; } h += '<tr>' + l.trim().replace(/^\||\|$/g, '').split('|').map(c => `<td>${inl(c.trim())}</td>`).join('') + '</tr>'; return; }
+    if (tbl) { h += '</table></div>'; tbl = false; }
+    if ((m = l.match(/^#{1,4}\s+(.*)/))) { close(); h += `<h3>${inl(m[1])}</h3>`; }
+    else if ((m = l.match(/^\s*[-*•]\s+(.*)/))) { if (list !== 'ul') { close(); h += '<ul>'; list = 'ul'; } h += `<li>${inl(m[1])}</li>`; }
+    else if ((m = l.match(/^\s*\d+[.)]\s+(.*)/))) { if (list !== 'ol') { close(); h += '<ol>'; list = 'ol'; } h += `<li>${inl(m[1])}</li>`; }
+    else if (l.trim()) { close(); h += `<p>${inl(l)}</p>`; } else close();
+  });
+  close(); return h;
+}
+function showAnswer(text, when) { $('#ansOut').innerHTML = `<div class="ans">${when ? `<p class="sm mut">Analyse du ${esc(when)}</p>` : ''}${md(text)}</div>`; }
+function renderAnalyse() {
+  $('#promptView').value = buildPrompt();
+  const last = S.answers[S.answers.length - 1]; if (last && !$('#ansOut').innerHTML) showAnswer(last.t, last.d);
+  $('#ansHist').innerHTML = S.answers.length > 1 ? '<h3 style="margin-top:20px">Analyses précédentes</h3>' + S.answers.map((a, i) => [a, i]).slice(0, -1).reverse().map(([a, i]) => `<p><button data-hist="${i}">${esc(a.d)}</button></p>`).join('') : '';
+}
+$('#ansHist').addEventListener('click', e => { const b = e.target.closest('[data-hist]'); if (b) { const a = S.answers[+b.dataset.hist]; showAnswer(a.t, a.d); } });
+function stamp() { const d = new Date(); return d.getDate() + ' ' + MOIS[d.getMonth()] + ' ' + d.getFullYear() + ', ' + String(d.getHours()).padStart(2, '0') + 'h' + String(d.getMinutes()).padStart(2, '0'); }
+function keepAnswer(t) { S.answers.push({ d: stamp(), t }); S.answers = S.answers.slice(-10); save(); showAnswer(t, S.answers[S.answers.length - 1].d); renderAnalyse(); }
+$('#copyPrompt').onclick = async () => { const p = buildPrompt(); try { await navigator.clipboard.writeText(p); $('#ansMsg').textContent = 'Prompt copié. Colle-le dans Claude, puis reviens coller la réponse.'; } catch (e) { const t = $('#promptView'); t.closest('details').open = true; t.select(); $('#ansMsg').textContent = 'Copie bloquée : le prompt est sélectionné plus bas, copie-le avec Ctrl+C.'; } };
+$('#pasteBtn').onclick = async () => { try { const t = await navigator.clipboard.readText(); if (!t.trim()) throw 0; $('#ansIn').value = t; $('#ansMsg').textContent = 'Réponse collée : clique sur Enregistrer.'; } catch (e) { $('#ansIn').focus(); $('#ansMsg').textContent = 'Accès au presse-papiers refusé ici : colle directement dans le cadre (Ctrl+V ou appui long → Coller).'; } };
+$('#ansSave').onclick = () => { const t = $('#ansIn').value.trim(); if (!t) { $('#ansMsg').textContent = 'Le cadre est vide.'; return; } keepAnswer(t); $('#ansIn').value = ''; $('#ansMsg').textContent = 'Analyse enregistrée.'; };
+let sampleFn = null;
+(async () => { try { if (window.claude && claude.use) { sampleFn = await claude.use('sample'); if (sampleFn) $('#askBox').hidden = false; } } catch (e) {} })();
+$('#askBtn').onclick = async () => {
+  const btn = $('#askBtn'); btn.disabled = true; $('#ansMsg').textContent = 'Claude réfléchit…';
+  try {
+    const r = await sampleFn(buildPrompt(), { modelTier: 'default', onText: ({ text }) => showAnswer(text) });
+    keepAnswer(r.text); $('#ansMsg').textContent = r.truncated ? 'Réponse enregistrée (tronquée).' : 'Réponse enregistrée.';
+  } catch (e) { const c = e && e.code; $('#ansMsg').textContent = c === 'not_granted' ? 'Accès refusé : utilise le copier-coller.' : c === 'rate_limited' ? 'Trop de demandes, réessaie dans un moment.' : 'La demande a échoué : utilise le copier-coller.'; if (c === 'not_granted') $('#askBox').hidden = true; }
+  btn.disabled = false;
+};
+
+/* ---------- import & relevé manquant ---------- */
+function loadScript(src) { return new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); }
+let pdfReady = null;
+function pdfLib() { const V = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/'; return pdfReady || (pdfReady = loadScript(V + 'pdf.worker.min.js').then(() => loadScript(V + 'pdf.min.js')).then(() => { pdfjsLib.GlobalWorkerOptions.workerSrc = V + 'pdf.worker.min.js'; return pdfjsLib; })); }
+async function pdfLines(buf) {
+  const lib = await pdfLib(), doc = await lib.getDocument({ data: buf }).promise, lines = [];
+  for (let p = 1; p <= doc.numPages; p++) { const tc = await (await doc.getPage(p)).getTextContent(), rows = {};
+    tc.items.forEach(it => { if (!it.str) return; const y = Math.round(it.transform[5]); (rows[y] = rows[y] || []).push({ x: it.transform[4], s: it.str }); });
+    Object.keys(rows).map(Number).sort((a, b) => b - a).forEach(y => lines.push(rows[y].sort((a, b) => a.x - b.x).map(o => o.s).join(' ').replace(/\s+/g, ' ').trim())); }
+  return lines;
+}
+async function importFiles(files) {
+  if (!files.length) return;
+  location.hash = 'vue';
+  const msg = { set textContent(v) { document.querySelectorAll('.impMsg').forEach(e => e.textContent = v); } };
+  const own = new Set(), known = new Set([...BASE, ...S.extra].map(t => t.id)), rep = [];
+  let added = 0;
+  for (const f of files) {
+    msg.textContent = `Lecture de ${f.name}…`;
+    try {
+      if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') { rep.push({ f: f.name, bad: 'ce n’est pas un PDF' }); continue; }
+      const lines = await pdfLines(new Uint8Array(await f.arrayBuffer()));
+      if (!lines.some(l => /Belfius/i.test(l))) { rep.push({ f: f.name, bad: 'ce PDF ne ressemble pas à un relevé Belfius' }); continue; }
+      const r = FIN.parse(lines, own);
+      if (r.bal.length < 2) { rep.push({ f: f.name, bad: 'aucun solde de début et de fin trouvé : est-ce bien un extrait de compte ?' }); continue; }
+      FIN.contextFix(r.tx);
+      const b0 = r.bal[0], b1 = r.bal[r.bal.length - 1], sid = r.acct + '-' + b1.d;
+      const sum = r.tx.reduce((s, t) => s + t.a, 0), diff = Math.round((b0.v + sum - b1.v) * 100) / 100;
+      if (allSt().some(s => (s.id || (s.acc + '-' + s.d1)) === sid)) { rep.push({ f: f.name, acc: r.acct, d0: b0.d, d1: b1.d, dup: true }); continue; }
+      let n = 0; r.tx.forEach(t => { t.st = sid; if (!known.has(t.id)) { S.extra.push(t); known.add(t.id); n++; } });
+      S.extraSt.push({ id: sid, acc: r.acct, type: r.type, prod: r.prod, d0: b0.d, d1: b1.d, b0: b0.v, b1: b1.v, n: r.tx.length, diff });
+      syncAccounts(r.tx);
+      added += n; rep.push({ f: f.name, acc: r.acct, d0: b0.d, d1: b1.d, n, tot: r.tx.length, diff });
+    } catch (e) { rep.push({ f: f.name, bad: 'lecture impossible (' + (e && e.message ? e.message : 'erreur inconnue') + ')' }); }
+  }
+  save(); render(); openSwipe(false);
+  msg.textContent = `${added} nouvelle${added > 1 ? 's' : ''} opération${added > 1 ? 's' : ''} ajoutée${added > 1 ? 's' : ''} depuis ${files.length} fichier${files.length > 1 ? 's' : ''}.`;
+  const html = rep.map(x => x.bad ? `<div class="row2"><span>${esc(x.f)}</span><b class="koc">${esc(x.bad)}</b></div>`
+    : x.dup ? `<div class="row2"><span>${esc(x.f)} · ${esc(accName(x.acc))}, ${fmtD(x.d0)} → ${fmtD(x.d1)}</span><b class="mut">déjà importé</b></div>`
+    : `<div class="row2"><span>${esc(x.f)} · ${esc(accName(x.acc))}, ${fmtD(x.d0)} → ${fmtD(x.d1)} ${x.d1.slice(0, 4)} · ${x.n} opération${x.n > 1 ? 's' : ''}${x.n < x.tot ? ` (${x.tot - x.n} déjà présentes)` : ''}</span><b class="${x.diff ? 'koc' : 'okc'}">${x.diff ? 'écart de ' + eur(x.diff, 2) : 'complet ✓'}</b></div>`).join('');
+  document.querySelectorAll('.impReport').forEach(e => e.innerHTML = html ? '<b>Rapport d’import</b>' + html : '');
+}
+function renderStatements() {
+  const box = $('#stList'); if (!box) return;
+  const by = {}; allSt().forEach(s => (by[s.acc] = by[s.acc] || []).push(s));
+  const accs = Object.keys(by);
+  if (!accs.length) { box.innerHTML = '<p class="mut">Aucun relevé importé.</p>'; return; }
+  box.innerHTML = accs.map(k => {
+    const L = by[k].slice().sort((a, b) => a.d0 < b.d0 ? -1 : 1);
+    let h = `<div class="stacc">${esc(accName(k))} <span class="sm mut" style="font:400 13.5px Inter,sans-serif">· ${L.length} relevé${L.length > 1 ? 's' : ''}</span></div>`;
+    L.forEach((s, i) => {
+      const prev = L[i - 1];
+      if (prev && (s.d0 > prev.d1 || Math.abs(s.b0 - prev.b1) > 0.01)) h += `<div class="gap">Relevé manquant entre le ${fmtD(prev.d1)} et le ${fmtD(s.d0)} ${s.d0.slice(0, 4)} : le solde passe de ${eur(prev.b1, 2)} à ${eur(s.b0, 2)}.</div>`;
+      const sid = s.id || (s.acc + '-' + s.d1), base = BASE_ST.includes(s);
+      h += `<div class="strow"><span>${fmtD(s.d0)} → ${fmtD(s.d1)} ${s.d1.slice(0, 4)}${s.n != null ? ` · ${s.n} opérations` : ''} · solde final ${eur(s.b1, 2)}</span>${s.diff == null ? '<span class="mut">—</span>' : s.diff ? `<span class="koc" title="Solde de départ + opérations ≠ solde final">écart ${eur(s.diff, 2)}</span>` : '<span class="okc">complet ✓</span>'}${base ? '<span></span>' : `<button data-delst="${esc(sid)}">Supprimer</button>`}</div>`;
+    });
+    return h;
+  }).join('');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-delst]'); if (!b) return;
+  if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Confirmer'; return; }
+  const id = b.dataset.delst;
+  S.extraSt = S.extraSt.filter(s => (s.id || (s.acc + '-' + s.d1)) !== id);
+  S.extra = S.extra.filter(t => t.st !== id);
+  save(); render();
+});
+let dragN = 0;
+addEventListener('dragenter', e => { if ([...(e.dataTransfer && e.dataTransfer.types || [])].includes('Files')) { dragN++; document.body.classList.add('dragging'); } });
+addEventListener('dragleave', () => { if (--dragN <= 0) { dragN = 0; document.body.classList.remove('dragging'); } });
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => { e.preventDefault(); dragN = 0; document.body.classList.remove('dragging'); const fs = [...(e.dataTransfer && e.dataTransfer.files || [])]; if (fs.length) importFiles(fs); });
+
+function checkMissing() {
+  const now = new Date(), late = [];
+  Object.entries(S.accounts).forEach(([k, a]) => {
+    if (a.type === 'off') return; const sts = allSt().filter(s => s.acc === k); if (!sts.length) return;
+    const last = sts.reduce((m, s) => s.d1 > m ? s.d1 : m, ''), nx = dt(last); nx.setMonth(nx.getMonth() + 1); const due = new Date(nx); due.setDate(due.getDate() + 3);
+    if (now >= due) late.push(`${a.name} ••${k} (après le ${fmtD(last)})`);
+  });
+  $('#missing').hidden = !late.length;
+  if (late.length) $('#missingTxt').textContent = `Relevé manquant : ${late.join(', ')}. Exporte-le depuis l'app Belfius et importe-le ici.`;
+}
+const pick = () => $('#file').click();
+$('#file').onchange = e => { importFiles([...e.target.files]); e.target.value = ''; };
+$('#impBtn').onclick = pick; $('#missingBtn').onclick = pick;
+const drop0 = $('#drop0'); drop0.onclick = pick; drop0.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
+$('#emptyRestore').onclick = () => openSet(true);
+const drop = $('#drop'); drop.onclick = pick; drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.style.background = 'var(--soft)'; });
+drop.addEventListener('dragleave', () => drop.style.background = '');
+drop.addEventListener('drop', () => { drop.style.background = ''; });
+
+/* ---------- paramètres ---------- */
+const panel = $('#settings');
+function openSet(on) { panel.hidden = !on; $('#setBtn').setAttribute('aria-expanded', on); if (on) { renderSet(); $('#setClose').focus(); } }
+$('#setBtn').onclick = () => openSet(panel.hidden); $('#setClose').onclick = () => openSet(false);
+addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) openSet(false); });
+function renderSet() {
+  const nOps = k => TX ? TX.filter(t => t.acc === k).length : 0;
+  $('#accts').innerHTML = Object.entries(S.accounts).map(([k, a]) => { const st = allSt().filter(s => s.acc === k).sort((x, y) => x.d1 < y.d1 ? 1 : -1)[0];
+    return `<div class="gcard" data-acc="${esc(k)}" style="margin-top:10px;border-left-color:${a.type === 'epargne' ? 'var(--ok)' : a.type === 'off' ? 'var(--line)' : 'var(--pr)'}"><input data-an value="${esc(a.name)}" aria-label="Nom du compte"><select data-at aria-label="Type">${Object.entries(ATYPE).map(([v, l]) => `<option value="${v}"${v === a.type ? ' selected' : ''}>${l}</option>`).join('')}</select>
+      <span class="sm mut">IBAN se terminant par ${esc(k)} · ${st ? `dernier relevé au ${fmtD(st.d1)} ${st.d1.slice(0, 4)}, solde ${eur(st.b1, 2)}` : a.auto ? 'repéré dans tes virements, aucun relevé importé' : 'déclaré à la main, aucun relevé importé'} · ${nOps(k)} opérations</span>${!st && !nOps(k) && !a.auto ? '<button data-adel>Retirer</button>' : ''}</div>`; }).join('') || '<p class="sm mut">Aucun compte pour l\'instant.</p>';
+  $('#inc').value = S.income; $('#rate').value = S.rate; $('#incX').checked = S.incX;
+  $('#grpMap').innerHTML = SPEND.map(c => `<span>${esc(c.n)}</span><select data-g="${c.id}" aria-label="${esc(c.n)}"><option value="1"${isNeed(c.id) ? ' selected' : ''}>Besoin</option><option value="0"${isNeed(c.id) ? '' : ' selected'}>Envie</option></select>`).join('');
+  const r = Object.entries(S.rules);
+  $('#rules').innerHTML = r.length ? r.map(([k, c]) => `<div class="row2"><span>${esc(k)} → ${esc(CN[c] ? CN[c].n : c)}</span><button data-rule="${esc(k)}" style="min-height:36px">Retirer</button></div>`).join('') : '<p class="mut">Aucune règle : change une catégorie dans l\'onglet Transactions pour en créer une.</p>';
+  $('#bk').value = JSON.stringify(S);
+}
+$('#inc').oninput = e => { S.income = Math.max(0, +e.target.value || 0); save(); if (ST) renderAll(); };
+$('#rate').oninput = e => { S.rate = Math.min(90, Math.max(0, +e.target.value || 0)); save(); if (ST) renderAll(); };
+$('#incX').onchange = e => { S.incX = e.target.checked; save(); if (ST) { renderCat(); renderWorld(); } };
+$('#grpMap').onchange = e => { const c = e.target.dataset.g; if (!c) return; S.need = S.need || {}; S.need[c] = e.target.value === '1'; save(); if (ST) renderCat(); };
+$('#accts').addEventListener('change', e => { const box = e.target.closest('[data-acc]'); if (!box) return; const a = S.accounts[box.dataset.acc]; if (e.target.matches('[data-an]')) a.name = e.target.value.trim() || a.name; if (e.target.matches('[data-at]')) { a.type = e.target.value; delete a.auto; } save(); render(); renderSet(); });
+$('#accts').addEventListener('click', e => { const b = e.target.closest('[data-adel]'); if (!b) return; delete S.accounts[b.closest('[data-acc]').dataset.acc]; save(); render(); renderSet(); });
+$('#accNew').addEventListener('submit', e => { e.preventDefault(); const k = $('#accNum').value.trim(); if (!/^\d{4}$/.test(k)) return; const ty = $('#accType').value; S.accounts[k] = { type: ty, name: $('#accName').value.trim() || ATYPE[ty] }; $('#accNum').value = $('#accName').value = ''; save(); render(); renderSet(); });
+$('#rules').onclick = e => { const b = e.target.closest('[data-rule]'); if (!b) return; delete S.rules[b.dataset.rule]; save(); render(); renderSet(); };
+$('#bkCopy').onclick = async () => { try { await navigator.clipboard.writeText($('#bk').value); $('#bkMsg').textContent = 'Copié.'; } catch (e) { $('#bk').select(); $('#bkMsg').textContent = 'Sélectionné : copie avec Ctrl+C.'; } };
+$('#bkLoad').onclick = () => { try { const o = JSON.parse($('#bk').value); if (!o || typeof o !== 'object') throw 0; S = Object.assign(defaults(), o); save(); render(); renderSet(); $('#bkMsg').textContent = 'Restauré.'; } catch (e) { $('#bkMsg').textContent = 'Texte de sauvegarde illisible.'; } };
+let armed = false;
+$('#reset').onclick = () => { if (!armed) { armed = true; $('#reset').textContent = 'Confirmer'; $('#bkMsg').textContent = 'Budgets, objectifs, règles, imports et analyses seront effacés.'; return; } armed = false; $('#reset').textContent = 'Tout réinitialiser'; S = defaults(); save(); render(); renderSet(); $('#bkMsg').textContent = 'Réinitialisé.'; };
+
+
+/* ---------- personnes & groupes ---------- */
+function peopleStats() {
+  const P = {};
+  TX.forEach(t => { if (!t.pers) return; const p = P[t.pers] || (P[t.pers] = { name: t.pers, raws: new Set(), n: 0, out: 0, in: 0, tx: [], last: t.d }); p.raws.add(t.cp); p.n++; if (t.a < 0) p.out -= t.a; else p.in += t.a; p.tx.push(t); if (t.d > p.last) p.last = t.d; });
+  return Object.values(P).sort((a, b) => (b.out + b.in) - (a.out + a.in));
+}
+const GCOL = ['#0b4f8a', '#c1121f', '#2f7d6b', '#8c4a9c', '#c58b2a', '#3aa0c8', '#5a9a3a', '#e08a99'];
+let openP = null, delArm = null;
+function renderPeople() {
+  const PS = peopleStats(), sent = PS.reduce((s, p) => s + p.out, 0), got = PS.reduce((s, p) => s + p.in, 0);
+  $('#pplTitle').textContent = PS.length ? `${PS.length} personnes : ${eur(sent)} envoyés, ${eur(got)} reçus` : 'Aucun virement entre personnes pour l’instant';
+  const catOpts = sel => '<option value="">Pas de catégorie liée</option>' + `<option value="revenus"${sel === 'revenus' ? ' selected' : ''}>Revenus (ce qu'ils te versent)</option>` + SPEND.map(c => `<option value="${c.id}"${c.id === sel ? ' selected' : ''}>${esc(c.n)}</option>`).join('');
+  $('#gCat').innerHTML = catOpts('');
+  $('#groups').innerHTML = S.groups.length ? S.groups.map((g, i) => {
+    const m = PS.filter(p => S.pgrp[p.name] === g.id), o = m.reduce((s, p) => s + p.out, 0), r = m.reduce((s, p) => s + p.in, 0);
+    return `<div class="gcard" data-g="${esc(g.id)}" style="border-left-color:${GCOL[i % GCOL.length]}"><input data-gn value="${esc(g.n)}" aria-label="Nom du groupe"><select data-gc aria-label="Catégorie liée">${catOpts(g.c)}</select>
+      <div class="stats"><span>${m.length} membre${m.length > 1 ? 's' : ''}</span><span>envoyé <b class="num">${eur(o)}</b></span><span>reçu <b class="num">${eur(r)}</b></span></div>
+      <span class="sm mut">${m.length ? esc(m.map(p => p.name).join(', ')) : 'Ajoute des personnes avec le menu à droite de leur nom.'}</span>
+      <button data-gdel>${delArm === g.id ? 'Confirmer la suppression' : 'Supprimer le groupe'}</button></div>`;
+  }).join('') : '<p class="mut">Aucun groupe. Crée-en un ci-dessous, par exemple « Coloc » lié à Logement.</p>';
+  const pf = $('#pf'), cur = pf.value;
+  pf.innerHTML = '<option value="">Tous les groupes</option><option value="-">Sans groupe</option>' + S.groups.map(g => `<option value="${esc(g.id)}">${esc(g.n)}</option>`).join(''); pf.value = [...pf.options].some(o => o.value === cur) ? cur : '';
+  const q = $('#pq').value.trim().toLowerCase();
+  const list = PS.filter(p => (!pf.value || (pf.value === '-' ? !S.pgrp[p.name] : S.pgrp[p.name] === pf.value)) && (!q || (p.name + ' ' + p.tx.map(t => t.cmemo || '').join(' ')).toLowerCase().includes(q)));
+  $('#pCount').textContent = `${list.length} personne${list.length > 1 ? 's' : ''}`;
+  const gOpts = sel => '<option value="">Sans groupe</option>' + S.groups.map(g => `<option value="${esc(g.id)}"${g.id === sel ? ' selected' : ''}>${esc(g.n)}</option>`).join('');
+  $('#people').innerHTML = list.map(p => { const g = groupOf(p.name), net = p.in - p.out, open = openP === p.name;
+    return `<div class="person" data-p="${esc(p.name)}"><div class="phead"><button class="pbtn" aria-expanded="${open}"><b>${esc(p.name)}${g ? `<span class="chip">${esc(g.n)}</span>` : ''}</b><span class="num ${net >= 0 ? 'good' : ''}">${net >= 0 ? '+' : '−'}${eur(Math.abs(net), 2)}</span>
+      <span class="sm mut">${p.n} virement${p.n > 1 ? 's' : ''} · dernier le ${fmtD(p.last)}</span><span class="sm mut num">${p.out && p.in ? '−' + eur(p.out) + ' / +' + eur(p.in) : ''}</span></button>
+      <select data-pg aria-label="Groupe de ${esc(p.name)}">${gOpts(S.pgrp[p.name] || '')}</select></div>
+      ${open ? `<div class="pdet"><div class="filters" style="margin:0"><input data-pn value="${esc(p.name)}" aria-label="Nom affiché"><button data-pren>Renommer</button><button data-phide>Ce n'est pas une personne</button></div>
+        <span class="sm mut">Donner le même nom à deux personnes les fusionne.</span>
+        ${p.tx.slice().reverse().map(t => `<div class="row2"><span>${fmtD(t.d)} · ${esc(t.cmemo || '—')} <span class="sm mut">· ${esc(CN[t.c] ? CN[t.c].n : '')}</span></span><b class="num ${t.a > 0 ? 'good' : ''}">${t.a > 0 ? '+' : ''}${eur(t.a, 2)}</b></div>`).join('')}</div>` : ''}</div>`; }).join('') || '<p class="mut">Personne ne correspond.</p>';
+  const hid = Object.keys(S.notP);
+  $('#hiddenP').innerHTML = hid.length ? '<b>Masqués (pas des personnes)</b> ' + hid.map(n => `<button data-unhide="${esc(n)}" style="min-height:36px;margin:4px">${esc(n)} ↺</button>`).join('') : '';
+}
+$('#gNew').addEventListener('submit', e => { e.preventDefault(); const n = $('#gName').value.trim(); if (!n) return; S.groups.push({ id: 'g' + Date.now().toString(36), n, c: $('#gCat').value }); $('#gName').value = ''; save(); render(); });
+$('#groups').addEventListener('change', e => { const c = e.target.closest('[data-g]'); if (!c) return; const g = S.groups.find(x => x.id === c.dataset.g); if (e.target.matches('[data-gc]')) { g.c = e.target.value; save(); render(); } else if (e.target.matches('[data-gn]')) { g.n = e.target.value.trim() || g.n; save(); render(); } });
+$('#groups').addEventListener('click', e => { const b = e.target.closest('[data-gdel]'); if (!b) return; const id = b.closest('[data-g]').dataset.g; if (delArm !== id) { delArm = id; renderPeople(); return; } delArm = null; S.groups = S.groups.filter(g => g.id !== id); Object.keys(S.pgrp).forEach(p => { if (S.pgrp[p] === id) delete S.pgrp[p]; }); save(); render(); });
+$('#pq').addEventListener('input', renderPeople); $('#pf').onchange = renderPeople;
+$('#people').addEventListener('change', e => { if (!e.target.matches('[data-pg]')) return; const p = e.target.closest('[data-p]').dataset.p; if (e.target.value) S.pgrp[p] = e.target.value; else delete S.pgrp[p]; save(); render(); });
+$('#people').addEventListener('click', e => {
+  const box = e.target.closest('[data-p]'); if (!box) return; const p = box.dataset.p;
+  if (e.target.closest('.pbtn')) { openP = openP === p ? null : p; renderPeople(); return; }
+  if (e.target.matches('[data-pren]')) { const nn = box.querySelector('[data-pn]').value.trim(); if (!nn || nn === p) return; TX.filter(t => t.pers === p).forEach(t => { S.pname[t.cp] = nn; }); if (S.pgrp[p] && !S.pgrp[nn]) S.pgrp[nn] = S.pgrp[p]; delete S.pgrp[p]; openP = nn; save(); render(); }
+  if (e.target.matches('[data-phide]')) { TX.filter(t => t.pers === p).forEach(t => { S.notP[t.cp] = 1; }); delete S.pgrp[p]; openP = null; save(); render(); }
+});
+$('#hiddenP').addEventListener('click', e => { const b = e.target.closest('[data-unhide]'); if (!b) return; delete S.notP[b.dataset.unhide]; save(); render(); });
+
+/* ---------- dépenses partagées ---------- */
+let shLimit = 12;
+function renderShares() {
+  const incoming = TX.filter(t => t.a > 0 && t.pers);
+  const linkedBy = {}; incoming.forEach(t => { if (S.links[t.id]) (linkedBy[S.links[t.id]] = linkedBy[S.links[t.id]] || []).push(t); });
+  const free = incoming.filter(t => !S.links[t.id]);
+  const f = $('#shF').value;
+  let ex = TX.filter(t => t.a <= -20 && !t.own && t.c !== 'epargne' && t.c !== 'logement' && !t.pers);
+  if (f === 'lois') ex = ex.filter(t => ['loisirs', 'sorties'].includes(t.c) || linkedBy[t.id]);
+  if (f === 'linked') ex = ex.filter(t => linkedBy[t.id] || S.owed[t.id]);
+  ex.sort((a, b) => a.a - b.a);
+  const lois = TX.filter(t => ['loisirs', 'sorties'].includes(t.c));
+  const paid = -lois.filter(t => t.a < 0).reduce((s, t) => s + t.a, 0), back = lois.filter(t => t.a > 0).reduce((s, t) => s + t.a, 0);
+  const owed = Object.entries(S.owed).reduce((s, [id, v]) => s + (+v || 0), 0);
+  $('#shTitle').textContent = back ? `Dépenses partagées : ${eur(back)} remboursés sur tes loisirs` : 'Dépenses partagées';
+  $('#shKpis').innerHTML = [[eur(paid / ST.mf), 'Loisirs et sorties payés / mois', ''], [eur(back / ST.mf), 'Remboursés par d’autres / mois', 'good'], [eur((paid - back) / ST.mf), 'Ta part réelle / mois', ''], [eur(owed), 'Encore attendu', owed ? 'bad' : '']].map(([b, s, c]) => `<div class="kpi"><b class="${c}">${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  const optsFree = e => free.slice().sort((a, b) => Math.abs(dt(a.d) - dt(e.d)) - Math.abs(dt(b.d) - dt(e.d))).map(t => `<option value="${esc(t.id)}">${esc(t.pers)} · +${eur(t.a, 2)} · ${fmtD(t.d)}${t.cmemo ? ' · ' + esc(t.cmemo) : ''}</option>`).join('');
+  $('#shares').innerHTML = ex.slice(0, shLimit).map(e => {
+    const L = linkedBy[e.id] || [], got = L.reduce((s, t) => s + t.a, 0), ow = +S.owed[e.id] || 0, mine = -e.a - got - ow, tot = -e.a;
+    const sug = free.filter(t => t.a <= tot - got + 0.01 && dt(t.d) >= dt(e.d) && (dt(t.d) - dt(e.d)) / 864e5 <= 45).sort((a, b) => dt(a.d) - dt(b.d))[0];
+    return `<div class="share${got > 0 ? ' done' : ''}" data-e="${esc(e.id)}">
+      <div class="top"><b>${esc(e.k)}</b><span class="amt2">${eur(tot, 2)}</span></div>
+      <span class="sm mut">${fmtD(e.d)} · ${esc(CN[e.c] ? CN[e.c].n : '')}${e.loc ? ' · ' + esc(e.loc) : ''}</span>
+      <div class="split" title="Ta part, remboursé, attendu"><i style="width:${Math.max(0, mine) / tot * 100}%;background:var(--pr)"></i><i style="width:${got / tot * 100}%;background:var(--ok)"></i><i style="width:${ow / tot * 100}%;background:var(--pr2)"></i></div>
+      <span class="sm">Ta part <b>${eur(Math.max(0, mine), 2)}</b>${got ? ` · remboursé <b class="good">${eur(got, 2)}</b>` : ''}${ow ? ` · attendu <b>${eur(ow, 2)}</b>` : ''}</span>
+      ${L.map(t => `<div class="lk"><span>${esc(t.pers)} · +${eur(t.a, 2)} · ${fmtD(t.d)}</span><button data-unlink="${esc(t.id)}">Délier</button></div>`).join('')}
+      ${sug ? `<div class="sugg"><span>Suggestion : ${esc(sug.pers)} t'a versé ${eur(sug.a, 2)} le ${fmtD(sug.d)}${sug.cmemo ? ' (« ' + esc(sug.cmemo) + ' »)' : ''}</span><button data-link="${esc(sug.id)}">Lier</button></div>` : ''}
+      ${free.length ? `<select data-pick aria-label="Lier un remboursement"><option value="">Lier un remboursement reçu…</option>${optsFree(e)}</select>` : '<span class="sm mut">Aucun remboursement reçu à lier pour l’instant.</span>'}
+      <div class="row"><span class="sm mut">Encore attendu (pas encore versé)</span><input data-owed type="number" min="0" step="1" inputmode="decimal" value="${ow || ''}" placeholder="0 €" aria-label="Montant encore attendu"></div>
+    </div>`;
+  }).join('') || '<p class="mut">Aucune dépense ne correspond.</p>';
+  $('#shMore').hidden = ex.length <= shLimit;
+}
+$('#shF').onchange = () => { shLimit = 12; renderShares(); };
+$('#shMore').onclick = () => { shLimit += 24; renderShares(); };
+$('#shares').addEventListener('click', e => {
+  const box = e.target.closest('[data-e]'); if (!box) return;
+  const l = e.target.closest('[data-link]'), u = e.target.closest('[data-unlink]');
+  if (l) { S.links[l.dataset.link] = box.dataset.e; save(); render(); }
+  if (u) { delete S.links[u.dataset.unlink]; save(); render(); }
+});
+$('#shares').addEventListener('change', e => {
+  const box = e.target.closest('[data-e]'); if (!box) return;
+  if (e.target.matches('[data-pick]') && e.target.value) { S.links[e.target.value] = box.dataset.e; save(); render(); }
+  if (e.target.matches('[data-owed]')) { const v = Math.max(0, +e.target.value || 0); if (v) S.owed[box.dataset.e] = v; else delete S.owed[box.dataset.e]; save(); renderShares(); }
+});
+
+/* ---------- exercice de tri (cartes à swiper) ---------- */
+const GF = { keep: 1, quarter: 0.75, half: 0.5, stop: 0, cheaper: 0.9 };
+const GL = { keep: 'garder', quarter: 'réduire d\'un quart', half: 'réduire de moitié', stop: 'arrêter', cheaper: 'chercher moins cher (−10 %)' };
+const STEP = {
+  1: { q: 'Quel genre de dépense ?', help: 'Glisse la carte : besoin, envie, ponctuelle ou annuelle. Tu peux corriger la catégorie sur la carte.',
+       d: { r: ['Besoin', 'need', '#0ca678'], l: ['Envie', 'want', '#fe3c72'], u: ['Ponctuelle', 'x', '#ff7a1a'], d: ['Annuelle', 'y', '#3b82f6'] } },
+  2: { q: 'Et ton objectif pour cette dépense ?', help: 'Garde-la, réduis-la ou arrête-la : tes budgets suivront.',
+       d: { r: ['Garder', 'keep', '#0ca678'], l: ['Arrêter', 'stop', '#e5243b'], u: ['Réduire de moitié', 'half', '#ff7a1a'], d: ['Réduire d\'un quart', 'quarter', '#3b82f6'] } }
+};
+const STEP2N = { q: 'Ton objectif pour ce besoin ?', help: 'Un besoin ne s\'arrête pas, mais on peut souvent le payer moins cher (comparer, changer d\'offre, acheter en promo).',
+  d: { r: ['Garder', 'keep', '#0ca678'], l: ['Chercher moins cher', 'cheaper', '#8b5cf6'], u: ['Réduire de moitié', 'half', '#ff7a1a'], d: ['Réduire d\'un quart', 'quarter', '#3b82f6'] } };
+const curStep = () => { const o = SW && SW.list[SW.i]; return SW.step === 2 && o && S.sw[o.k] && S.sw[o.k].t === 'need' ? STEP2N : STEP[SW.step]; };
+const ARROW = { l: '←', r: '→', u: '↑', d: '↓' };
+function deck() {
+  const g = {};
+  TX.filter(t => t.a < 0 && !t.own && t.c !== 'epargne').forEach(t => {
+    const k = gkey(t), o = g[k] || (g[k] = { k, n: 0, s: 0, cs: {}, last: t, hrs: [], locs: {}, allX: true });
+    o.n++; if (!oneOff(t)) o.allX = false; o.s -= t.a; o.cs[t.c] = (o.cs[t.c] || 0) - t.a; o.last = t; if (t.h) o.hrs.push(t.h); if (t.loc) o.locs[t.loc] = (o.locs[t.loc] || 0) + 1;
+  });
+  const l = Object.values(g).sort((a, b) => b.s - a.s), tot = l.reduce((s, x) => s + x.s, 0) || 1; let cum = 0;
+  return l.filter(o => { cum += o.s; return o.s >= 10 && (cum - o.s < tot * 0.9 || o.n >= 3); }).map(o => {
+    o.c = Object.entries(o.cs).sort((a, b) => b[1] - a[1])[0][0];
+    const ty = o.ty = S.freq[o.k] || (o.allX ? 'x' : 'n');
+    o.m = ty === 'y' ? o.s / 12 : ty === 'x' ? 0 : o.s / ST.mf; o.loc = Object.entries(o.locs).sort((a, b) => b[1] - a[1])[0];
+    return o;
+  });
+}
+const pendingOf = D => D.filter(o => { const w = S.sw[o.k]; return !w || (!w.g && w.t !== 'x'); });
+let SW = null;
+function openSwipe(force) {
+  if (!ST) return;
+  const D = deck(), P = force ? D : pendingOf(D);
+  if (!P.length) { $('#sw').hidden = true; document.body.style.overflow = ''; return; }
+  if (force) D.forEach(o => delete S.sw[o.k]);
+  SW = { D, list: P, i: 0, step: 1, hist: [], total: P.length };
+  $('#sw').hidden = false; document.body.style.overflow = 'hidden'; $('#swEnd').hidden = true; $('#stage').hidden = false; $('#swBtns').hidden = false;
+  showCard();
+}
+function showCard() {
+  const o = SW.list[SW.i]; if (!o) return endSwipe();
+  const st = curStep(), w = S.sw[o.k] || {};
+  $('#swProg').textContent = `${SW.i + 1} / ${SW.total}`;
+  $('#swBarI').style.width = ((SW.i * 2 + SW.step - 1) / (SW.total * 2) * 100) + '%';
+  $('#swHelp').textContent = SW.i === 0 && SW.step === 1 ? 'Exercice obligatoire, environ 2 minutes. ' + st.help : st.help;
+  $('#swUndo').disabled = !SW.hist.length;
+  ['u', 'r', 'd', 'l'].forEach(d => { const el = $('#l' + d); el.textContent = ARROW[d] + ' ' + st.d[d][0]; el.className = 'lab l' + d; el.style.background = ''; });
+  document.querySelectorAll('#swBtns button').forEach(b => { const x = st.d[b.dataset.d]; b.innerHTML = `<i style="color:${x[2]};border-color:${x[2]}">${ARROW[b.dataset.d]}</i><span>${esc(x[0])}</span>`; b.setAttribute('aria-label', ARROW[b.dataset.d] + ' ' + x[0]); });
+  const isAmis = o.k === '__amis' || o.k.startsWith('__g:'), gg = o.k.startsWith('__g:') ? S.groups.find(g => '__g:' + g.id === o.k) : null, name = gg ? 'Groupe « ' + gg.n + ' »' : o.k === '__amis' ? 'Virements entre amis' : o.k;
+  const hm = o.hrs.length >= 2 ? o.hrs.sort()[Math.floor(o.hrs.length / 2)].replace(':', 'h') : '';
+  const opts = SPEND.map(c => `<option value="${c.id}"${c.id === o.c ? ' selected' : ''}>${esc(c.n)}</option>`).join('');
+  const tyTxt = w.t ? { need: 'Besoin', want: 'Envie', x: 'Ponctuelle', y: 'Annuelle' }[w.t] + (o.ty === 'y' && w.t !== 'y' ? ' · annuelle' : o.ty === 'x' && w.t !== 'x' ? ' · ponctuelle' : '') : o.ty === 'y' ? 'Annuelle' : o.ty === 'x' ? 'Ponctuelle ?' : '';
+  const card = $('#card');
+  card.style.transition = 'none'; card.style.transform = 'translate(0,0)'; card.style.opacity = 1;
+  card.innerHTML = `<div class="hero">${tyTxt ? `<span class="stamp">${esc(tyTxt)}</span>` : ''}<div class="nm">${esc(name)}</div><div class="amt">${eur(o.s, o.s < 100 ? 2 : 0)}</div>
+    <div class="hmeta">${o.n > 1 ? `${o.n} paiements · ${SW.step === 2 && o.m ? `≈ ${eur(o.m)} par mois` : `${eur(o.s / o.n, 2)} en moyenne`}` : `Le ${fmtD(o.last.d)}`}${hm ? ` · vers ${hm}` : ''}${o.loc ? ` · ${esc(o.loc[0])}` : ''}</div></div>
+    <div class="body">${isAmis ? '<span class="meta">' + (gg ? 'Virements aux membres du groupe' : 'Tricount, cadeaux, remboursements à des proches') + '</span>' : `<select data-cat aria-label="Catégorie">${opts}</select>`}
+    ${o.last.memo ? `<div class="meta">Note : ${esc(o.last.memo)}</div>` : ''}
+    <div class="q">${st.q}${SW.step === 2 && o.m ? `<br><span class="sm mut" style="font:400 14px/1.4 Inter,sans-serif">${w.t === 'need' ? `Moins cher de 10 % = ${eur(o.m * 0.1)} par mois ; la moitié = ${eur(o.m / 2)}.` : `Arrêter libérerait ${eur(o.m)} par mois ; la moitié, ${eur(o.m / 2)}.`}</span>` : ''}</div></div>
+    <div class="likes" id="likes"></div>`;
+  requestAnimationFrame(() => { card.style.transition = ''; });
+}
+function stampAt(d, a) { const L = $('#likes'); if (!L) return; if (!d) { L.style.opacity = 0; return; } const x = curStep().d[d]; L.className = 'likes ' + d; L.textContent = x[0]; L.style.color = L.style.borderColor = x[2]; L.style.opacity = a; }
+function choose(dir) {
+  const o = SW.list[SW.i]; if (!o) return;
+  const st = curStep(), val = st.d[dir][1], card = $('#card');
+  SW.hist.push({ i: SW.i, step: SW.step, k: o.k, prev: JSON.stringify(S.sw[o.k] || null), freq: S.freq[o.k] });
+  const w = S.sw[o.k] = Object.assign({}, S.sw[o.k]);
+  if (SW.step === 1) { w.t = val; if (val === 'x' || val === 'y') { S.freq[o.k] = val; o.ty = val; } if (o.ty === 'x') w.g = 'keep'; else delete w.g; }
+  else w.g = val;
+  save();
+  const off = { l: [-1, 0], r: [1, 0], u: [0, -1], d: [0, 1] }[dir];
+  card.style.transform = `translate(${off[0] * 120}vw,${off[1] * 120}vh) rotate(${off[0] * 20}deg)`; card.style.opacity = 0;
+  stampAt(dir, 1);
+  setTimeout(() => {
+    if (SW.step === 1 && o.ty !== 'x') { SW.step = 2; } else { SW.step = 1; SW.i++; }
+    if (SW.step === 2) o.m = o.ty === 'y' ? o.s / 12 : o.s / ST.mf;
+    showCard();
+  }, 230);
+}
+function undoSwipe() {
+  const h = SW.hist.pop(); if (!h) return;
+  const prev = JSON.parse(h.prev); if (prev) S.sw[h.k] = prev; else delete S.sw[h.k];
+  if (h.freq === undefined) delete S.freq[h.k]; else S.freq[h.k] = h.freq;
+  const oo = SW.list[h.i]; if (oo) oo.ty = S.freq[h.k] || (oo.allX ? 'x' : 'n');
+  save(); SW.i = h.i; SW.step = h.step; $('#swEnd').hidden = true; $('#stage').hidden = false; $('#swBtns').hidden = false; showCard();
+}
+function newBudgets() {
+  TX = allTx(); ST = stats();
+  const D = deck(), B = {};
+  SPEND.forEach(c => B[c.id] = ST.avg[c.id] || 0);
+  D.forEach(o => { const w = S.sw[o.k]; if (!w || !w.g || !o.m) return; const f = GF[w.g]; Object.entries(o.cs).forEach(([c, v]) => { if (c in B) B[c] -= (o.s ? v / o.s : 0) * o.m * (1 - f); }); });
+  SPEND.forEach(c => B[c.id] = Math.max(0, Math.round(B[c.id] / 5) * 5));
+  return { B, D };
+}
+function endSwipe() {
+  const { B, D } = newBudgets(), T = totals(), newTot = SPEND.reduce((s, c) => s + B[c.id], 0), freed = T.run - newTot;
+  $('#swBarI').style.width = '100%'; $('#swProg').textContent = ''; $('#stage').hidden = true; $('#swBtns').hidden = true; $('#swHelp').textContent = '';
+  const cuts = D.filter(o => S.sw[o.k] && S.sw[o.k].g && S.sw[o.k].g !== 'keep' && o.m).map(o => [o, o.m * (1 - GF[S.sw[o.k].g])]).sort((a, b) => b[1] - a[1]);
+  const cnt = t => D.filter(o => S.sw[o.k] && S.sw[o.k].t === t).length;
+  const el = $('#swEnd'); el.hidden = false;
+  el.innerHTML = `<h1 style="margin-top:10px">Tes choix libèrent ${eur(Math.max(0, freed))} par mois</h1>
+    <p class="lead">${cnt('need')} besoins, ${cnt('want')} envies, ${cnt('x')} ponctuelles, ${cnt('y')} annuelles. Tes budgets passent de ${eur(T.run)} à ${eur(newTot)} par mois. Avec ${eur(T.prov)} de réserve pour les exceptionnelles, l'épargne possible est de ${eur(S.income - newTot - T.prov)} (${Math.round((S.income - newTot - T.prov) / S.income * 100)} % de ce qui rentre).</p>
+    ${cuts.length ? '<h3>Ce que tu veux réduire</h3>' + cuts.map(([o, v]) => `<div class="row2"><span>${esc(o.k === '__amis' ? 'Virements entre amis' : o.k.startsWith('__g:') ? 'Groupe ' + ((S.groups.find(g => '__g:' + g.id === o.k) || {}).n || '') : o.k)} <span class="sm mut">· ${GL[S.sw[o.k].g]}</span></span><b class="num good">−${eur(v)}/mois</b></div>`).join('') : '<p class="mut">Tu gardes tout tel quel.</p>'}
+    <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><button class="pri" id="swOk">Valider et ouvrir l'appli</button><button id="swBack">Revenir à la dernière carte</button></p>
+    <p class="sm mut">Tu pourras refaire l'exercice depuis Paramètres. Les budgets restent modifiables dans Budgets & objectifs.</p>`;
+  $('#swOk').onclick = () => { S.budgets = B; S.swDone = true; save(); $('#sw').hidden = true; document.body.style.overflow = ''; SW = null; render(); location.hash = 'objectifs'; };
+  $('#swBack').onclick = undoSwipe;
+}
+{
+  const card = $('#card'); let drag = null, dir = null;
+  const pick = (dx, dy) => Math.hypot(dx, dy) < 30 ? null : Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'r' : 'l') : (dy > 0 ? 'd' : 'u');
+  card.addEventListener('pointerdown', e => { if (e.target.closest('select,button') || !SW) return; drag = { x: e.clientX, y: e.clientY }; card.setPointerCapture(e.pointerId); card.style.transition = 'none'; card.style.cursor = 'grabbing'; });
+  card.addEventListener('pointermove', e => {
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    card.style.transform = `translate(${dx}px,${dy}px) rotate(${dx / 20}deg)`;
+    const d = pick(dx, dy); dir = d; stampAt(d, Math.min(1, (Math.hypot(dx, dy) - 20) / 90));
+  });
+  const end = e => {
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag = null; card.style.cursor = ''; card.style.transition = '';
+    const d = Math.hypot(dx, dy) > 90 ? pick(dx, dy) : null; dir = null;
+    if (d) choose(d); else { card.style.transform = 'translate(0,0)'; stampAt(null); }
+  };
+  card.addEventListener('pointerup', end); card.addEventListener('pointercancel', end);
+  card.addEventListener('change', e => { if (!e.target.matches('[data-cat]')) return; const o = SW.list[SW.i]; S.rules[o.k] = e.target.value; o.c = e.target.value; save(); TX = allTx(); ST = stats(); });
+  $('#swBtns').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b && SW) choose(b.dataset.d); });
+  addEventListener('keydown', e => { if (!SW || $('#sw').hidden || $('#stage').hidden || e.target.closest('select')) return; const d = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd' }[e.key]; if (d) { e.preventDefault(); choose(d); } });
+  $('#swUndo').onclick = undoSwipe;
+  $('#swRedo').onclick = () => { openSet(false); openSwipe(true); };
+}
+
+function renderAll() { renderStatements(); renderPeople(); renderShares(); renderHead(); renderSav(); renderCat(); HAB = renderHab(); renderWorld(); renderBud(); renderGoals(); renderAnalyse(); drawMonths(); drawSav(); }
+function render() { TX = allTx(); save();
+  const none = !TX.length; $('#empty').hidden = !none; document.querySelector('main').hidden = none; document.querySelector('.tabs').hidden = none; $('#missing').hidden = true;
+  if (none) { ST = null; return; }
+  ST = stats(); ensureDefaults(); renderAll(); renderTx(); checkMissing(); }
+render(); route(); openSwipe(false);
+if (!TX.length) $('#empty').scrollIntoView();
+}
+</script>
+</body>
+</html>
