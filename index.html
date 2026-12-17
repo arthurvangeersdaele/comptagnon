@@ -49,7 +49,7 @@ header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1p
 </style>
 <header class="top">
   <div class="bar1"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fd267a"/><stop offset="1" stop-color="#ff6036"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fd267a"/><stop offset="1" stop-color="#ff6036"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#lg1)"/><g transform="rotate(-6 256 256)" opacity=".42"><rect x="104" y="150" width="304" height="176" rx="30" fill="#fff"/></g><g transform="rotate(-16 256 268)"><rect x="92" y="178" width="328" height="184" rx="32" fill="#fff"/><rect x="114" y="200" width="284" height="140" rx="20" fill="none" stroke="url(#lg2)" stroke-opacity=".28" stroke-width="7"/><circle cx="150" cy="270" r="13" fill="url(#lg2)" opacity=".3"/><circle cx="362" cy="270" r="13" fill="url(#lg2)" opacity=".3"/><path d="M300 226 A50 50 0 1 0 300 314" fill="none" stroke="url(#lg2)" stroke-width="20" stroke-linecap="round"/><path d="M206 256 H272 M206 286 H266" fill="none" stroke="url(#lg2)" stroke-width="16" stroke-linecap="round"/></g></svg><b>Comptagnon</b><button id="impBtn" class="icon" aria-label="Importer des relevés"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Importer</span></button><button id="setBtn" class="icon" aria-label="Paramètres" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Paramètres</span></button></div>
-  <nav class="tabs" aria-label="Onglets"><a href="#vue">Vue d'ensemble</a><a href="#epargne">Épargne</a><a href="#categories">Catégories</a><a href="#habitudes">Habitudes</a><a href="#personnes">Personnes</a><a href="#monde">Le monde</a><a href="#objectifs">Budgets & objectifs</a><a href="#transactions">Transactions</a><a href="#analyse">Analyse personnelle</a></nav>
+  <nav class="tabs" aria-label="Onglets"><a href="#vue">Vue d'ensemble</a><a href="#epargne">Épargne</a><a href="#categories">Catégories</a><a href="#habitudes">Habitudes</a><a href="#personnes">Personnes</a><a href="#groupes">Groupes</a><a href="#monde">Le monde</a><a href="#objectifs">Budgets & objectifs</a><a href="#transactions">Transactions</a><a href="#analyse">Analyse personnelle</a></nav>
 </header>
 <div class="banner" id="missing" hidden><div class="wrap"><span id="missingTxt"></span><button id="missingBtn">Importer le relevé</button></div></div>
 <section class="band" id="empty" hidden><div class="wrap" style="max-width:760px">
@@ -253,6 +253,51 @@ body.dragging::after{content:"Dépose tes relevés PDF ici";position:fixed;inset
   <p class="sm mut" id="pCount"></p>
   <div id="people"></div>
   <div id="hiddenP" class="sm" style="margin-top:18px"></div>
+</div></section>
+<style>
+.xgcols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:10px}
+.xgdst{position:sticky;top:120px;max-height:calc(100vh - 140px);overflow-y:auto;padding:4px 4px 12px}
+.xr{display:grid;grid-template-columns:34px 30px minmax(0,1fr) auto;gap:6px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);border-radius:10px}
+.xr.sel{background:color-mix(in srgb,var(--pr) 8%,var(--bg))}
+.dh{display:grid;place-items:center;width:34px;height:40px;border-radius:8px;cursor:grab;touch-action:none;color:var(--mut);font-size:20px;user-select:none}.dh:hover{background:var(--soft);color:var(--pr)}
+.xr input[type=checkbox]{width:22px;height:22px;min-height:0;margin:0}
+.xr .xi b{display:block;font-weight:600;overflow-wrap:anywhere;font-size:15px}.xr .xi span{font-size:13px;color:var(--mut)}
+.xr .num{font-weight:700}
+.chip2{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;color:#fff;margin-left:4px;vertical-align:1px}
+.xcard{border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px;background:var(--bg);box-shadow:var(--sh);transition:transform .12s,border-color .12s}
+.xcard.over,.xnew.over{border-color:var(--pr);transform:scale(1.02);background:color-mix(in srgb,var(--pr) 6%,var(--bg))}
+.xcard .xh{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:center}.xcard .dot{width:14px;height:14px;border-radius:50%}
+.xcard input[data-xn]{font:700 16px Montserrat,sans-serif;border-color:transparent;padding:4px 6px;min-height:38px;width:100%}.xcard input[data-xn]:focus{border-color:var(--line)}
+.xcard .xs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:6px 0}
+.xcard summary{cursor:pointer;font-size:13.5px;color:var(--mut);min-height:32px;display:flex;align-items:center}
+.xcard .xt{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px;padding:3px 0;border-bottom:1px dashed var(--line)}.xcard .xt button{min-height:30px;width:30px;padding:0;font-size:16px;line-height:1}
+.xcard .xf{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.xcard .xf select{min-height:36px;font-size:14px}.xcard .xf button{min-height:36px;font-size:13.5px}
+.xnew{border:2px dashed var(--pr);border-radius:16px;padding:16px;text-align:center;color:var(--pr);font-weight:600;transition:transform .12s}
+.ghost{position:fixed;left:0;top:0;z-index:40;pointer-events:none;background:var(--grad);color:#fff;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(253,38,122,.35);white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis}
+.selbar{position:sticky;bottom:12px;z-index:6;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 14px;margin-top:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.selbar select{min-height:40px;color:var(--ink)}.selbar button{min-height:40px;background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
+body.dragging-x{cursor:grabbing;user-select:none}
+@media(max-width:860px){.xgcols{grid-template-columns:minmax(0,1fr)}.xgdst{order:-1;position:sticky;top:0;z-index:4;background:var(--bg);max-height:34vh;border-bottom:1px solid var(--line);padding:6px 0}.xgdst h2{display:none}.xcard{margin-bottom:8px;padding:8px 10px}.xcard details,.xcard .xf{display:none}.xcard.open details,.xcard.open .xf{display:block}}
+</style>
+<section class="band" data-tab="groupes" hidden><div class="wrap">
+  <h1 id="xgTitle">Groupes de dépenses</h1>
+  <p class="lead">Rassemble des dépenses qui vont ensemble (un voyage, un anniversaire, un déménagement…) en les glissant sur un groupe. Chaque groupe devient ensuite une catégorie à part entière : il a son budget, sa part dans les graphiques et ses moyennes, et ses dépenses quittent leur ancienne catégorie.</p>
+  <form id="xgNew" class="filters"><input id="xgName" placeholder="Nom du groupe, ex. Vacances en Espagne" aria-label="Nom du nouveau groupe" required><button class="pri">Créer le groupe</button></form>
+  <div class="xgcols">
+    <div class="xgsrc">
+      <h2 style="margin-top:.4em">Dépenses</h2>
+      <div class="filters"><input id="xq" type="search" placeholder="Rechercher une dépense" aria-label="Rechercher une dépense"><select id="xf" aria-label="Filtrer"></select><select id="xm" aria-label="Mois"></select></div>
+      <p class="sm mut">Attrape une dépense par sa poignée <b>⠿</b> et lâche-la sur un groupe. Coche plusieurs dépenses pour les déplacer ensemble, ou pour les ranger sans glisser.</p>
+      <div id="xgList"></div>
+      <p><button id="xgMore" hidden>Afficher plus</button></p>
+    </div>
+    <div class="xgdst" id="xgDst">
+      <h2 style="margin-top:.4em">Groupes</h2>
+      <div id="xgGroups"></div>
+      <div class="xnew" data-gdrop="__new">Dépose ici pour créer un nouveau groupe</div>
+    </div>
+  </div>
+  <div class="selbar" id="selbar" hidden><b id="selN"></b><select id="selTo" aria-label="Ranger la sélection dans"></select><button id="selGo">Ranger</button><button id="selClear">Désélectionner</button></div>
 </div></section>
 
 <style>
@@ -507,8 +552,15 @@ if (typeof module !== 'undefined') module.exports = FIN;
 {
 const BASE = [], BASE_ST = [];
 const KEY = 'mes-finances-v1';
-const CATS = FIN.CATS, CN = Object.fromEntries(CATS.map(c => [c.id, c]));
-const SPEND = CATS.filter(c => c.kind === 'fix' || c.kind === 'var');
+let CATS = FIN.CATS, CN = Object.fromEntries(CATS.map(c => [c.id, c]));
+let SPEND = CATS.filter(c => c.kind === 'fix' || c.kind === 'var');
+const GPAL = ['#d946ef', '#14b8a6', '#6366f1', '#eab308', '#f43f5e', '#22c55e', '#0ea5e9', '#a16207'];
+function refreshCats() {
+  const xs = S.xgroups || [];
+  CATS = FIN.CATS.concat(xs.map(g => ({ id: 'g:' + g.id, n: g.n, kind: 'var', grp: true })));
+  CN = Object.fromEntries(CATS.map(c => [c.id, c])); SPEND = CATS.filter(c => c.kind === 'fix' || c.kind === 'var');
+  xs.forEach((g, i) => COL['g:' + g.id] = GPAL[i % GPAL.length]);
+}
 const COL = {logement:'#fe3c72',abos:'#8b5cf6',courses:'#0ca678',midi:'#7dd3b0',transport:'#ff7a1a',sorties:'#e5243b',loisirs:'#3b82f6',amis:'#ffb39b',shopping:'#6b7280',velo:'#84cc16',sante:'#06b6d4',admin:'#374151',etudes:'#f59e0b',divers:'#c4c8cf'};
 const NEED = {logement:1,courses:1,transport:1,sante:1,admin:1,midi:1,etudes:1};
 const $ = s => document.querySelector(s);
@@ -525,13 +577,15 @@ const kfmt = v => Math.abs(v) >= 1000 ? (Math.round(v / 100) / 10).toLocaleStrin
 const HALO = 'style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round"';
 const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 
-function defaults() { return { extra: [], extraSt: [], ov: {}, rules: {}, budgets: null, income: null, rate: 20, goals: null, region: 'bxl', incX: false, need: null, answers: [], freq: {}, sw: {}, swDone: false, groups: [], pgrp: {}, pname: {}, notP: {}, prov: null, links: {}, owed: {}, accounts: {} }; }
+function defaults() { return { extra: [], extraSt: [], ov: {}, rules: {}, budgets: null, income: null, rate: 20, goals: null, region: 'bxl', incX: false, need: null, answers: [], freq: {}, sw: {}, swDone: false, groups: [], pgrp: {}, pname: {}, notP: {}, prov: null, links: {}, owed: {}, accounts: {}, xgroups: [], xg: {} }; }
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') return Object.assign(defaults(), s); } catch (e) {} return defaults(); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 let S = load();
 if (!S.freq) S.freq = {};
 if (!S.sw) S.sw = {};
 ['pgrp', 'pname', 'notP', 'links', 'owed', 'accounts'].forEach(k => { if (!S[k]) S[k] = {}; }); if (!S.groups) S.groups = []; delete S.profile;
+if (!S.xgroups) S.xgroups = []; if (!S.xg) S.xg = {};
+refreshCats();
 const groupOf = p => p && S.pgrp[p] ? S.groups.find(g => g.id === S.pgrp[p]) : null;
 const gkey = t => { const g = groupOf(t.pers); return g ? '__g:' + g.id : t.c === 'amis' ? '__amis' : t.k; };
 const txType = t => (S.ov[t.id] && S.ov[t.id].f) || S.freq[gkey(t)] || (oneOff(t) ? 'x' : 'n');
@@ -562,11 +616,12 @@ function allTx() {
   const list = [...m.values()].sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.n - b.n);
   list.forEach(t => {
     if (!t.k) t.k = t.m;
-    if (!t.own && S.rules[t.k]) t.c = S.rules[t.k];
+    if (!t.own && S.rules[t.k] && CN[S.rules[t.k]]) t.c = S.rules[t.k];
     t.pers = t.cp && !S.notP[t.cp] ? (S.pname[t.cp] || t.cp) : null;
-    const grp = groupOf(t.pers); if (grp && grp.c && !t.own && (grp.c !== 'revenus' || t.a > 0)) t.c = grp.c;
+    const grp = groupOf(t.pers); if (grp && grp.c && (CN[grp.c] || grp.c === 'revenus') && !t.own && (grp.c !== 'revenus' || t.a > 0)) t.c = grp.c;
     const o = S.ov[t.id] || {};
-    if (o.c) t.c = o.c;
+    if (o.c && CN[o.c]) t.c = o.c;
+    if (S.xg[t.id] && !t.own && t.a < 0 && CN['g:' + S.xg[t.id]]) t.c = 'g:' + S.xg[t.id];
     if ('x' in o && !o.f) o.f = o.x ? 'x' : 'n';
     t.f = t.c === 'epargne' || t.a > 0 ? 'n' : txType(t); t.x = t.f === 'x';
     t.mk = (t.v || t.d).slice(0, 7);
@@ -619,7 +674,7 @@ function totals() {
 const catAvg = () => S.incX ? ST.avgAll : ST.avg;
 
 /* ---------- onglets ---------- */
-const TABS = ['vue','epargne','categories','habitudes','personnes','monde','objectifs','transactions','analyse'];
+const TABS = ['vue','epargne','categories','habitudes','personnes','groupes','monde','objectifs','transactions','analyse'];
 function route() {
   const h = location.hash.slice(1), tab = TABS.includes(h) ? h : 'vue';
   document.querySelectorAll('[data-tab]').forEach(s => s.hidden = s.dataset.tab !== tab);
@@ -908,7 +963,7 @@ const roP = new ResizeObserver(drawProj); roP.observe(svgP);
 let limit = 60;
 function renderTx() {
   const fc = $('#fc'), fm = $('#fm');
-  if (!fc.options.length) fc.innerHTML = '<option value="">Toutes les catégories</option>' + CATS.map(c => `<option value="${c.id}">${esc(c.n)}</option>`).join('');
+  { const v = fc.value; fc.innerHTML = '<option value="">Toutes les catégories</option>' + CATS.map(c => `<option value="${esc(c.id)}">${esc(c.n)}</option>`).join(''); fc.value = CN[v] ? v : ''; }
   const mk = [...new Set(TX.map(t => t.d.slice(0, 7)))].sort().reverse(), cur = fm.value;
   fm.innerHTML = '<option value="">Tous les mois</option>' + mk.map(k => `<option value="${k}">${monthName(k)}</option>`).join(''); fm.value = cur;
   const fa = $('#fa'), ca = fa.value, accs = [...new Set(TX.map(t => t.acc).filter(Boolean))];
@@ -926,7 +981,8 @@ $('#more').onclick = () => { limit += 100; renderTx(); };
 $('#tTx').addEventListener('change', e => {
   const tr = e.target.closest('tr'); if (!tr) return; const t = TX.find(x => x.id === tr.dataset.id);
   if (e.target.hasAttribute('data-f')) { (S.ov[t.id] = S.ov[t.id] || {}).f = e.target.value; delete S.ov[t.id].x; }
-  else if (e.target.tagName === 'SELECT') { S.rules[t.k] = e.target.value; TX.filter(x => x.k === t.k).forEach(x => { if (S.ov[x.id]) delete S.ov[x.id].c; }); }
+  else if (e.target.tagName === 'SELECT' && e.target.value.startsWith('g:')) { S.xg[t.id] = e.target.value.slice(2); }
+  else if (e.target.tagName === 'SELECT') { delete S.xg[t.id]; S.rules[t.k] = e.target.value; TX.filter(x => x.k === t.k).forEach(x => { if (S.ov[x.id]) delete S.ov[x.id].c; }); }
   save(); render();
 });
 
@@ -945,6 +1001,7 @@ function buildPrompt() {
   const cuts = Object.entries(S.sw).filter(([k, w]) => w.g && w.g !== 'keep'); if (cuts.length) L.push(`- Mes intentions : ${cuts.map(([k, w]) => (k === '__amis' ? 'virements entre amis' : k.startsWith('__g:') ? 'groupe ' + ((S.groups.find(g => '__g:' + g.id === k) || {}).n || '') : k) + ' → ' + GL[w.g]).join(', ')}`);
   const PS = peopleStats(); if (S.groups.length) { L.push('', '## Groupes de personnes (virements)'); S.groups.forEach(g => { const m = PS.filter(p => S.pgrp[p.name] === g.id); L.push(`- ${g.n}${g.c && CN[g.c] ? ' (' + CN[g.c].n + ')' : ''} : ${m.length} personnes, envoyé ${Math.round(m.reduce((s, p) => s + p.out, 0))} €, reçu ${Math.round(m.reduce((s, p) => s + p.in, 0))} € sur la période`); }); }
   const backL = TX.filter(t => t.linkTo).reduce((s, t) => s + t.a, 0); if (backL) L.push(`- Remboursements reçus pour des dépenses que j'ai avancées : ${Math.round(backL)} € au total, déjà déduits des catégories concernées`);
+  if (S.xgroups.length) { L.push('', '## Groupes de dépenses (catégories que j\'ai créées)'); S.xgroups.forEach(g => { const l = TX.filter(t => t.c === 'g:' + g.id); L.push(`- ${g.n} : ${l.length} dépenses, ${Math.round(-l.reduce((s, t) => s + t.a, 0))} € au total`); }); }
   L.push('', '## Compte épargne (je considère tout retrait comme un échec)');
   keys.forEach(k => { const m = ST.months[k]; L.push(`- ${monthName(k)} : versé ${Math.round(m.sin)} €, retiré ${Math.round(m.sout)} € en ${m.np} retraits`); });
   L.push('', '## Habitudes détectées (commerçants récurrents)');
@@ -1210,6 +1267,107 @@ $('#shares').addEventListener('change', e => {
   if (e.target.matches('[data-owed]')) { const v = Math.max(0, +e.target.value || 0); if (v) S.owed[box.dataset.e] = v; else delete S.owed[box.dataset.e]; save(); renderShares(); }
 });
 
+/* ---------- groupes de dépenses (glisser-déposer) ---------- */
+const XSEL = new Set(); let xLimit = 60, xOpen = null, xDel = null;
+const xgOf = id => S.xgroups.find(g => g.id === id);
+function xgAssign(ids, gid) {
+  if (gid === '__new') { const first = TX.find(t => t.id === ids[0]); gid = xgCreate(first ? first.k : 'Nouveau groupe'); xOpen = gid; }
+  ids.forEach(id => { S.xg[id] = gid; if (S.ov[id]) delete S.ov[id].c; });
+  XSEL.clear(); save(); render();
+  if (xOpen === gid) setTimeout(() => { const inp = document.querySelector(`[data-gdrop="${CSS.escape(gid)}"] [data-xn]`); if (inp) { inp.focus(); inp.select(); } }, 30);
+}
+function xgCreate(n) { const id = 'x' + Date.now().toString(36); S.xgroups.push({ id, n: n.trim().slice(0, 60) || 'Nouveau groupe' }); return id; }
+function renderXG() {
+  const exp = TX.filter(t => t.a < 0 && !t.own && t.c !== 'epargne' && t.c !== 'interne');
+  const grouped = exp.filter(t => String(t.c).startsWith('g:')), gsum = -grouped.reduce((s, t) => s + t.a, 0);
+  $('#xgTitle').textContent = S.xgroups.length ? `${S.xgroups.length} groupe${S.xgroups.length > 1 ? 's' : ''} de dépenses · ${eur(gsum)} regroupés` : 'Groupes de dépenses';
+  // filters
+  const xf = $('#xf'), fv = xf.value || 'free';
+  xf.innerHTML = '<option value="free">Pas encore groupées</option><option value="all">Toutes les dépenses</option>' + CATS.filter(c => c.kind === 'fix' || c.kind === 'var').map(c => `<option value="${esc(c.id)}">${esc(c.n)}</option>`).join('');
+  xf.value = [...xf.options].some(o => o.value === fv) ? fv : 'free';
+  const xm = $('#xm'), mv = xm.value; const mk = [...new Set(exp.map(t => t.d.slice(0, 7)))].sort().reverse();
+  xm.innerHTML = '<option value="">Tous les mois</option>' + mk.map(k => `<option value="${k}">${monthName(k)}</option>`).join(''); xm.value = mk.includes(mv) ? mv : '';
+  const q = $('#xq').value.trim().toLowerCase();
+  const list = exp.filter(t => (xf.value === 'all' || (xf.value === 'free' ? !String(t.c).startsWith('g:') : t.c === xf.value)) && (!xm.value || t.d.startsWith(xm.value)) && (!q || [t.k, t.m, t.memo, t.loc, t.cmemo].join(' ').toLowerCase().includes(q))).reverse();
+  $('#xgList').innerHTML = list.slice(0, xLimit).map(t => { const c = CN[t.c], g = String(t.c).startsWith('g:'); return `<div class="xr${XSEL.has(t.id) ? ' sel' : ''}" data-id="${esc(t.id)}"><span class="dh" title="Glisser vers un groupe" aria-hidden="true">⠿</span><input type="checkbox" data-xsel aria-label="Sélectionner ${esc(t.k)}"${XSEL.has(t.id) ? ' checked' : ''}><div class="xi"><b>${esc(t.k)}</b><span>${fmtD(t.d)} · ${g ? `<span class="chip2" style="background:${COL[t.c]}">${esc(c ? c.n : '')}</span>` : esc(c ? c.n : '')}${t.loc ? ' · ' + esc(t.loc) : ''}</span></div><span class="num">${eur(t.a, 2)}</span></div>`; }).join('') || `<p class="mut">${xf.value === 'free' ? 'Toutes les dépenses filtrées sont déjà rangées dans des groupes.' : 'Aucune dépense ne correspond.'}</p>`;
+  $('#xgMore').hidden = list.length <= xLimit;
+  // groups
+  const opts = sel => SPEND.filter(c => !c.grp).map(c => `<option value="${c.id}"${c.id === sel ? ' selected' : ''}>${esc(c.n)}</option>`).join('');
+  $('#xgGroups').innerHTML = S.xgroups.map(g => {
+    const id = 'g:' + g.id, l = TX.filter(t => t.c === id && t.a < 0), back = TX.filter(t => t.c === id && t.a > 0).reduce((s, t) => s + t.a, 0), tot = -l.reduce((s, t) => s + t.a, 0);
+    return `<div class="xcard${xOpen === g.id ? ' open' : ''}" data-gdrop="${esc(g.id)}"><div class="xh"><span class="dot" style="background:${COL[id]}"></span><input data-xn value="${esc(g.n)}" aria-label="Nom du groupe"><b class="num">${eur(Math.max(0, tot - back))}</b></div>
+      <div class="xs"><span>${l.length} dépense${l.length > 1 ? 's' : ''}</span>${back ? `<span class="good">${eur(back)} remboursés</span>` : ''}<span class="mut">≈ ${eur(Math.max(0, tot - back) / ST.mf)} par mois</span><button data-xopen class="sm" style="min-height:30px;padding:0 10px;border:0;background:var(--soft)">${xOpen === g.id ? 'Réduire' : 'Détails'}</button></div>
+      <details${xOpen === g.id ? ' open' : ''}><summary>${l.length > 1 ? `Voir les ${l.length} dépenses` : l.length ? 'Voir la dépense' : 'Aucune dépense pour l\u2019instant'}</summary>${l.slice().reverse().map(t => `<div class="xt"><span>${fmtD(t.d)} · ${esc(t.k)}</span><span><b class="num">${eur(t.a, 2)}</b> <button data-unx="${esc(t.id)}" aria-label="Retirer ${esc(t.k)} du groupe" title="Retirer du groupe">×</button></span></div>`).join('') || '<p class="sm mut">Glisse des dépenses ici.</p>'}</details>
+      <div class="xf"><select data-xnat aria-label="Besoin ou envie"><option value="0"${isNeed(id) ? '' : ' selected'}>Envie</option><option value="1"${isNeed(id) ? ' selected' : ''}>Besoin</option></select><button data-xdel>${xDel === g.id ? 'Confirmer la suppression' : 'Supprimer le groupe'}</button></div></div>`;
+  }).join('') || '<p class="mut sm">Aucun groupe pour l\u2019instant : crée-en un au-dessus, ou lâche une dépense sur la zone ci-dessous.</p>';
+  // selection bar
+  $('#selbar').hidden = !XSEL.size;
+  $('#selN').textContent = `${XSEL.size} sélectionnée${XSEL.size > 1 ? 's' : ''}`;
+  $('#selTo').innerHTML = S.xgroups.map(g => `<option value="${esc(g.id)}">${esc(g.n)}</option>`).join('') + '<option value="__new">Nouveau groupe…</option>' + (grouped.length ? '<option value="__none">Sortir des groupes</option>' : '');
+}
+$('#xgNew').addEventListener('submit', e => { e.preventDefault(); const n = $('#xgName').value.trim(); if (!n) return; xgCreate(n); $('#xgName').value = ''; save(); render(); });
+$('#xq').addEventListener('input', () => { xLimit = 60; renderXG(); });
+$('#xf').onchange = $('#xm').onchange = () => { xLimit = 60; renderXG(); };
+$('#xgMore').onclick = () => { xLimit += 100; renderXG(); };
+$('#xgList').addEventListener('change', e => { if (!e.target.matches('[data-xsel]')) return; const id = e.target.closest('[data-id]').dataset.id; if (e.target.checked) XSEL.add(id); else XSEL.delete(id); e.target.closest('.xr').classList.toggle('sel', e.target.checked); renderXG(); });
+$('#selClear').onclick = () => { XSEL.clear(); renderXG(); };
+$('#selGo').onclick = () => { const v = $('#selTo').value, ids = [...XSEL]; if (!ids.length) return; if (v === '__none') { ids.forEach(id => delete S.xg[id]); XSEL.clear(); save(); render(); } else xgAssign(ids, v); };
+$('#xgGroups').addEventListener('change', e => {
+  const box = e.target.closest('[data-gdrop]'); if (!box) return; const g = xgOf(box.dataset.gdrop); if (!g) return;
+  if (e.target.matches('[data-xn]')) { g.n = e.target.value.trim().slice(0, 60) || g.n; save(); render(); }
+  if (e.target.matches('[data-xnat]')) { S.need = S.need || {}; S.need['g:' + g.id] = e.target.value === '1'; save(); render(); }
+});
+$('#xgGroups').addEventListener('click', e => {
+  const box = e.target.closest('[data-gdrop]'); if (!box) return; const gid = box.dataset.gdrop;
+  const u = e.target.closest('[data-unx]'); if (u) { delete S.xg[u.dataset.unx]; save(); render(); return; }
+  if (e.target.closest('[data-xopen]')) { xOpen = xOpen === gid ? null : gid; renderXG(); return; }
+  if (e.target.closest('[data-xdel]')) {
+    if (xDel !== gid) { xDel = gid; renderXG(); return; }
+    xDel = null; const cid = 'g:' + gid;
+    S.xgroups = S.xgroups.filter(g => g.id !== gid);
+    Object.keys(S.xg).forEach(k => { if (S.xg[k] === gid) delete S.xg[k]; });
+    Object.keys(S.rules).forEach(k => { if (S.rules[k] === cid) delete S.rules[k]; });
+    S.groups.forEach(g => { if (g.c === cid) g.c = ''; });
+    if (S.budgets) delete S.budgets[cid]; if (S.need) delete S.need[cid];
+    save(); render();
+  }
+});
+// pointer drag (mouse, pen and touch)
+{
+  let drag = null, ghost = null, over = null, raf = null;
+  const target = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest('[data-gdrop]'); };
+  const setOver = el => { if (over === el) return; if (over) over.classList.remove('over'); over = el; if (over) over.classList.add('over'); };
+  const move = e => {
+    if (!drag || e.pointerId !== drag.pid) return;
+    ghost.style.transform = `translate(${e.clientX + 14}px,${e.clientY + 10}px)`;
+    setOver(target(e.clientX, e.clientY));
+    drag.y = e.clientY; drag.x = e.clientX;
+    if (!raf) raf = requestAnimationFrame(function step() {
+      raf = null; if (!drag) return; const edge = 70, v = drag.y < edge ? -(edge - drag.y) / 4 : drag.y > innerHeight - edge ? (drag.y - innerHeight + edge) / 4 : 0;
+      if (v) { scrollBy(0, v); const d = $('#xgDst'); if (d && getComputedStyle(d).position === 'sticky') d.scrollTop += 0; setOver(target(drag.x, drag.y)); raf = requestAnimationFrame(step); }
+    });
+  };
+  const end = e => {
+    if (!drag || e.pointerId !== drag.pid) return;
+    const el = e.type === 'pointerup' ? target(e.clientX, e.clientY) : null, ids = drag.ids;
+    setOver(null); ghost.remove(); ghost = null; drag = null; document.body.classList.remove('dragging-x');
+    if (el) xgAssign(ids, el.dataset.gdrop);
+  };
+  $('#xgList').addEventListener('pointerdown', e => {
+    const h = e.target.closest('.dh'); if (!h || e.button > 0) return;
+    e.preventDefault(); const row = h.closest('[data-id]'), id = row.dataset.id;
+    const ids = XSEL.has(id) ? [...XSEL] : [id];
+    const t = TX.find(x => x.id === id);
+    ghost = document.createElement('div'); ghost.className = 'ghost';
+    ghost.textContent = ids.length > 1 ? `${ids.length} dépenses` : `${t ? t.k : ''} · ${t ? eur(-t.a, 2) : ''}`;
+    document.body.appendChild(ghost); document.body.classList.add('dragging-x');
+    drag = { ids, pid: e.pointerId, x: e.clientX, y: e.clientY };
+    try { h.setPointerCapture(e.pointerId); } catch (err) {}
+    move(e);
+  });
+  addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+}
+
 /* ---------- exercice de tri (cartes à swiper) ---------- */
 const GF = { keep: 1, quarter: 0.75, half: 0.5, stop: 0, cheaper: 0.9 };
 const GL = { keep: 'garder', quarter: 'réduire d\'un quart', half: 'réduire de moitié', stop: 'arrêter', cheaper: 'chercher moins cher (−10 %)' };
@@ -1340,8 +1498,8 @@ function endSwipe() {
   $('#swRedo').onclick = () => { openSet(false); openSwipe(true); };
 }
 
-function renderAll() { renderStatements(); renderPeople(); renderShares(); renderHead(); renderSav(); renderCat(); HAB = renderHab(); renderWorld(); renderBud(); renderGoals(); renderAnalyse(); drawMonths(); drawSav(); }
-function render() { TX = allTx(); save();
+function renderAll() { renderStatements(); renderPeople(); renderXG(); renderShares(); renderHead(); renderSav(); renderCat(); HAB = renderHab(); renderWorld(); renderBud(); renderGoals(); renderAnalyse(); drawMonths(); drawSav(); }
+function render() { refreshCats(); TX = allTx(); save();
   const none = !TX.length; $('#empty').hidden = !none; document.querySelector('main').hidden = none; document.querySelector('.tabs').hidden = none; $('#missing').hidden = true;
   if (none) { ST = null; return; }
   ST = stats(); ensureDefaults(); renderAll(); renderTx(); checkMissing(); }

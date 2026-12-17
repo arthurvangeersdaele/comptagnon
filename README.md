@@ -19,6 +19,7 @@ Comptagnon est une application web d'analyse de budget personnel, en un seul fic
    - **Le monde** : tes proportions de dépenses comparées à l'Enquête sur le budget des ménages 2024 de Statbel (Belgique et Bruxelles), avec un niveau de fiabilité pour chaque comparaison et une note de méthode.
    - **Budgets & objectifs** : budgets par catégorie, objectifs d'épargne et projection sur 24 mois.
    - **Personnes** : chaque personne à qui tu as fait un virement ou qui t'en a fait un, regroupée par groupes (Coloc, Parents, club…). Un groupe peut être lié à une catégorie ; « Parents » lié à Revenus compte leurs virements comme de l'argent qui rentre. La section **Dépenses partagées** propose tes grosses dépenses de loisirs et de sorties et te laisse y lier les remboursements reçus (avec suggestions) : seule ta vraie part reste dans tes budgets.
+   - **Groupes** : rassemble des dépenses qui vont ensemble (un voyage, un anniversaire…) par glisser-déposer, à la souris ou au doigt, ou en les cochant. Chaque groupe devient une catégorie à part entière, avec son budget, sa part dans les graphiques et ses moyennes.
    - **Transactions** : recherche, changement de catégorie (mémorisé par commerçant), type courante, ponctuelle ou annuelle.
    - **Analyse personnelle** : copie un prompt chiffré et anonymisé vers Claude, puis colle sa réponse dans l'app.
 
